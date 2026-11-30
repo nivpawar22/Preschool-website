@@ -85,23 +85,25 @@ function renderParentHome() {
     ${renderChildSelector(child)}
 
     <!-- Child header -->
-    <div class="card" style="background:linear-gradient(135deg,#0F2050,#1AA6CA);color:#fff;margin-bottom:20px">
+    <div class="card child-hero" style="background:linear-gradient(135deg,#0F2050,#1AA6CA);color:#fff;margin-bottom:20px">
       <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
         <span><i class="fas fa-sun" style="margin-right:6px"></i>${getGreeting()}, ${user.name.split(' ')[0]}!</span>
         <span>${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span>
       </div>
-      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-        <div class="avatar avatar-xl" style="background:rgba(255,255,255,0.2);font-size:32px">${initials(child.name)}</div>
-        <div style="flex:1">
-          <div style="font-size:24px;font-weight:900">${child.name}</div>
+      <div class="child-hero-body">
+        <div class="avatar avatar-xl child-hero-avatar" style="background:rgba(255,255,255,0.2)">${initials(child.name)}</div>
+        <div class="child-hero-info">
+          <div class="child-hero-name">${child.name}</div>
           <div style="color:#90C4E0;font-size:15px">${cls ? cls.name : ''} · Roll: ${child.rollNo}</div>
           <div style="color:rgba(255,255,255,0.65);font-size:13px">DOB: ${formatDate(child.dob)} · ${child.gender} · ${child.bloodGroup}</div>
         </div>
         ${teacher ? `
-        <div style="text-align:right">
-          <div style="font-size:13px;color:#90C4E0">Class Teacher</div>
-          <div style="font-weight:700">${teacher.name}</div>
-          <button class="btn btn-whatsapp btn-sm" style="margin-top:8px" onclick="wa('${teacher.phone}','Hello ${teacher.name}, I am ${user.name}, parent of ${child.name}. I would like to discuss my child\\'s progress.')">
+        <div class="child-hero-teacher">
+          <div>
+            <div style="font-size:13px;color:#90C4E0">Class Teacher</div>
+            <div style="font-weight:700">${teacher.name}</div>
+          </div>
+          <button class="btn btn-whatsapp btn-sm" onclick="wa('${teacher.phone}','Hello ${teacher.name}, I am ${user.name}, parent of ${child.name}. I would like to discuss my child\\'s progress.')">
             <i class="fab fa-whatsapp"></i> WhatsApp Teacher
           </button>
         </div>` : ''}

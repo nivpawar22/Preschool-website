@@ -406,6 +406,8 @@ tr:hover td { background: #F8F9FB; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .modal-title { font-size: 18px; font-weight: 800; color: #0F1E3D; }
@@ -772,6 +774,38 @@ select.form-control   { cursor: pointer; }
   .modal-header { padding: 18px 18px 14px; }
   .modal-body   { padding: 18px; }
   .modal-footer { padding: 14px 18px; }
+}
+
+/* ---- Child / student hero header card (parent dashboard, student detail) ---- */
+.child-hero-body {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.child-hero-info { flex: 1; min-width: 160px; }
+.child-hero-name { font-size: 24px; font-weight: 900; }
+.child-hero-teacher {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .child-hero-name { font-size: 19px; }
+  .child-hero-teacher {
+    width: 100%;
+    text-align: left;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+  }
 }
 
 /* ---- Notification pulse ---- */

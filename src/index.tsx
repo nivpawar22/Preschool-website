@@ -3930,7 +3930,7 @@ app.get('/parent-portal', (c) => {
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&family=Nunito:wght@400;600;700;800;900&family=Cinzel:wght@600;700;900&family=Bodoni+Moda:wght@700;900&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/static/style.css?v=25"/>
+  <link rel="stylesheet" href="/static/style.css?v=26"/>
 </head>
 <body>
   <div id="app"></div>
@@ -3956,15 +3956,15 @@ app.get('/parent-portal', (c) => {
     <button onclick="document.getElementById('pwa-ios-banner').style.display='none';localStorage.setItem('pwa-ios-dismissed','1')" style="background:transparent;color:#fff;border:none;font-size:20px;cursor:pointer;flex-shrink:0;line-height:1;padding:0 4px;margin-top:2px">&times;</button>
   </div>
 
-  <script src="/static/data.js?v=42"></script>
-  <script src="/static/app.js?v=42"></script>
-  <script src="/static/admin.js?v=42"></script>
-  <script src="/static/management.js?v=42"></script>
-  <script src="/static/parent.js?v=42"></script>
-  <script src="/static/admissions.js?v=42"></script>
-  <script src="/static/accounting.js?v=42"></script>
-  <script src="/static/teacher.js?v=42"></script>
-  <script src="/static/teachers.js?v=42"></script>
+  <script src="/static/data.js?v=43"></script>
+  <script src="/static/app.js?v=43"></script>
+  <script src="/static/admin.js?v=43"></script>
+  <script src="/static/management.js?v=43"></script>
+  <script src="/static/parent.js?v=43"></script>
+  <script src="/static/admissions.js?v=43"></script>
+  <script src="/static/accounting.js?v=43"></script>
+  <script src="/static/teacher.js?v=43"></script>
+  <script src="/static/teachers.js?v=43"></script>
   <script>
   (function(){
     var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;

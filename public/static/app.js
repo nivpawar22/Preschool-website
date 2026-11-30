@@ -489,6 +489,17 @@ function renderLayout(activeTab, contentHtml, pageTitle = '', breadcrumb = '') {
       ${n.badge ? `<span class="badge">${n.badge}</span>` : ''}
     </div>`).join('');
 
+  // Mobile bottom tab bar: top 4 nav items for one-tap access + "More" to open the full drawer
+  const mobileTabHtml = navItems.slice(0, 4).map(n => `
+    <button class="mtab-item ${activeTab === n.id ? 'active' : ''}" onclick="navigate('${n.id}')">
+      <span class="mtab-icon"><i class="fas ${n.icon}"></i>${n.badge ? '<span class="mtab-dot"></span>' : ''}</span>
+      <span class="mtab-label">${n.label}</span>
+    </button>`).join('') + `
+    <button class="mtab-item" onclick="toggleSidebar()">
+      <span class="mtab-icon"><i class="fas fa-bars"></i></span>
+      <span class="mtab-label">More</span>
+    </button>`;
+
   const roleLabel = isImp ? `Viewing as Sub Admin` : user.role === 'superadmin' ? 'Super Admin' : user.role === 'admission' ? 'Admission Admin' : user.role === 'accounting' ? 'Accounting Admin' : user.role === 'subadmin' ? 'Class Teacher' : 'Parent';
   const roleColor = user.role === 'superadmin' ? '#0F2050' : user.role === 'admission' ? '#C4893A' : user.role === 'accounting' ? '#8b5cf6' : user.role === 'subadmin' ? '#10b981' : '#E8B020';
 
@@ -574,7 +585,10 @@ function renderLayout(activeTab, contentHtml, pageTitle = '', breadcrumb = '') {
       <div class="page-content">
         ${contentHtml}
       </div>
-    </div>`;
+    </div>
+
+    <!-- Mobile bottom tab bar -->
+    <nav class="mobile-tabbar">${mobileTabHtml}</nav>`;
 
 }
 

@@ -34,7 +34,7 @@ function renderTeacherProfile() {
     if (tab==='info') return `
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
         <div><label class="form-label">Full Name</label><input id="tp-name" class="form-control" value="${escHtml(user.name||'')}"/></div>
-        <div><label class="form-label">Phone</label><input id="tp-phone" class="form-control" value="${escHtml(user.phone||'')}"/></div>
+        <div><label class="form-label">Phone</label><input id="tp-phone" class="form-control" value="${escHtml(user.phone||'')}" placeholder="+91-98000-00000"/></div>
         <div><label class="form-label">Email</label><input id="tp-email" class="form-control" type="email" value="${escHtml(user.email||'')}"/></div>
         <div><label class="form-label">Date of Birth</label><input id="tp-dob" class="form-control" type="date" value="${escHtml(user.dob||'')}"/></div>
         <div><label class="form-label">Gender</label>
@@ -56,8 +56,8 @@ function renderTeacherProfile() {
         <div style="grid-column:1/-1"><h4 style="font-size:13px;font-weight:700;color:#0F2050;margin:16px 0 12px">Emergency Contact</h4></div>
         <div><label class="form-label">Contact Name</label><input id="tp-emname" class="form-control" value="${escHtml(user.emergencyName||'')}"/></div>
         <div><label class="form-label">Relationship</label><input id="tp-emrel" class="form-control" value="${escHtml(user.emergencyRelation||'')}"/></div>
-        <div><label class="form-label">Contact Phone</label><input id="tp-emphone" class="form-control" value="${escHtml(user.emergencyPhone||'')}"/></div>
-        <div><label class="form-label">Alt Phone</label><input id="tp-emphone2" class="form-control" value="${escHtml(user.emergencyPhone2||'')}"/></div>
+        <div><label class="form-label">Contact Phone</label><input id="tp-emphone" class="form-control" value="${escHtml(user.emergencyPhone||'')}" placeholder="+91-98000-00000"/></div>
+        <div><label class="form-label">Alt Phone</label><input id="tp-emphone2" class="form-control" value="${escHtml(user.emergencyPhone2||'')}" placeholder="+91-98000-00000"/></div>
       </div>`;
     if (tab==='bank') return `
       <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#92400e">

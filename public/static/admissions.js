@@ -669,14 +669,14 @@ function buildAdmForm(curStatus) {
         '</div>') +
 
       secWrap(secHead('fa-user-tie','Father\'s Details','#C4893A')+
-        grid4([fInput('af-fn','Father\'s Full Name','text',fd.fatherName,'',true),fInput('af-fmob','Mobile','tel',fd.fatherMobile,'')])+
+        grid4([fInput('af-fn','Father\'s Full Name','text',fd.fatherName,'',true),fInput('af-fmob','Mobile','tel',fd.fatherMobile,'+91-98000-00000')])+
         '<div style="height:12px"></div>'+
         grid4([fInput('af-femail','Email','email',fd.fatherEmail,''),fInput('af-fprof','Profession','text',fd.fatherProfession,'')])+
         '<div style="height:12px"></div>'+
         grid4([fInput('af-fqual','Qualification','text',fd.fatherQualification,'e.g. B.E.'),fInput('af-faadh','Aadhaar','text',fd.fatherAadhaar,'')])) +
 
       secWrap(secHead('fa-user','Mother\'s Details','#E8B020')+
-        grid4([fInput('af-mn','Mother\'s Full Name','text',fd.motherName,'',true),fInput('af-mmob','Mobile','tel',fd.motherMobile,'')])+
+        grid4([fInput('af-mn','Mother\'s Full Name','text',fd.motherName,'',true),fInput('af-mmob','Mobile','tel',fd.motherMobile,'+91-98000-00000')])+
         '<div style="height:12px"></div>'+
         grid4([fInput('af-memail','Email','email',fd.motherEmail,''),fInput('af-mprof','Profession','text',fd.motherProfession,'')])+
         '<div style="height:12px"></div>'+
@@ -695,7 +695,7 @@ function buildAdmForm(curStatus) {
       secWrap(secHead('fa-phone-alt','Emergency Contact','#7c3aed')+
         grid4([fInput('af-ename','Contact Person','text',fd.emergencyName,''),fInput('af-erel','Relationship','text',fd.emergencyRelation,'e.g. Uncle')])+
         '<div style="height:12px"></div>'+
-        grid4([fInput('af-emob','Mobile','tel',fd.emergencyMobile,''),fInput('af-ealt','Alternate Number','tel',fd.emergencyAlt,'')])) +
+        grid4([fInput('af-emob','Mobile','tel',fd.emergencyMobile,'+91-98000-00000'),fInput('af-ealt','Alternate Number','tel',fd.emergencyAlt,'+91-98000-00000')])) +
 
       secWrap(secHead('fa-heartbeat','Medical Information','#dc2626')+
         grid4([fInput('af-allergy','Known Allergies','text',fd.allergies,'e.g. Peanuts (or None)'),fInput('af-doctor','Family Doctor','text',fd.doctorName,'')])+

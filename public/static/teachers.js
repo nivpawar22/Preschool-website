@@ -506,7 +506,7 @@ window.openTeacherOnboarding = function(teacherId) {
           '<div style="grid-column:1/-1"><label class="form-label">Current Address</label><textarea id="tob-curr" class="form-control" rows="2">'+_escH(t.currentAddress||t.address||'')+'</textarea></div>'+
           '<div style="grid-column:1/-1"><label class="form-label">Permanent Address <label style="font-size:11px;font-weight:400;cursor:pointer;margin-left:8px"><input type="checkbox" id="tob-same" onchange="_tobSameAddr()"/> Same as current</label></label><textarea id="tob-perm" class="form-control" rows="2">'+_escH(t.permanentAddress||'')+'</textarea></div>'+
           '<div><label class="form-label">Emergency Contact Name</label><input id="tob-ecn" class="form-control" type="text" value="'+_escH(t.emergencyContactName||'')+'"/></div>'+
-          '<div><label class="form-label">Emergency Contact Phone</label><input id="tob-ecp" class="form-control" type="text" value="'+_escH(t.emergencyContactPhone||'')+'"/></div>'+
+          '<div><label class="form-label">Emergency Contact Phone</label><input id="tob-ecp" class="form-control" type="text" value="'+_escH(t.emergencyContactPhone||'')+'" placeholder="+91-98000-00000"/></div>'+
           (isEdit
             ? '<div><label class="form-label">Username (login)</label><input class="form-control" type="text" value="'+_escH(t.username||'')+'" readonly style="background:#f8fafc;color:#64748b"/></div>'+
               '<div><label class="form-label">New Password <span style="font-weight:400;color:#94a3b8">(optional)</span></label><input id="tob-pass" class="form-control" type="password" placeholder="Leave blank to keep"/></div>'

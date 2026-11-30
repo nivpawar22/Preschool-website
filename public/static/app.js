@@ -311,8 +311,22 @@ function progressRingHtml(pct, color, size = 60) {
   </div>`;
 }
 
+// Normalizes a phone number to WhatsApp's required full-international-number
+// format (digits only, no leading 0/+). Numbers already stored with a country
+// code are left as-is; a bare Indian mobile number (10 digits, or 11 with a
+// local leading 0) gets '91' added automatically, since almost every number
+// in this app is unprefixed and wa.me silently opens the wrong/no chat
+// without a country code.
+function normalizeIndianPhone(phone) {
+  let digits = phone ? phone.replace(/\D/g, '') : '';
+  if (!digits) return '';
+  if (digits.length === 11 && digits[0] === '0') digits = digits.slice(1);
+  if (digits.length === 10) digits = '91' + digits;
+  return digits;
+}
+
 function whatsappLink(phone, msg = '') {
-  const clean = phone ? phone.replace(/\D/g, '') : '';
+  const clean = normalizeIndianPhone(phone);
   if (!clean) return null;
   const encoded = encodeURIComponent(msg);
   return `https://wa.me/${clean}?text=${encoded}`;

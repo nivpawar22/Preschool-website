@@ -280,7 +280,7 @@ function openAddAccAdminModal() {
           <div class="form-group"><label class="form-label">Password *</label><input class="form-control" id="aac-password" type="password" placeholder="Strong password"/></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="aac-phone" placeholder="+91-98000-00000"/></div>
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="aac-phone" value="+91-" placeholder="+91-98000-00000"/></div>
           <div class="form-group">
             <label class="form-label">Avatar Color</label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
@@ -345,7 +345,7 @@ function openEditAccAdminModal(userId) {
           <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="eaac-email" type="email" value="${u.email||''}"/></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="eaac-phone" value="${u.phone||''}"/></div>
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="eaac-phone" value="${u.phone||''}" placeholder="+91-98000-00000"/></div>
           <div class="form-group"><label class="form-label">New Password (leave blank to keep)</label><input class="form-control" id="eaac-pass" type="password" placeholder="New password"/></div>
         </div>
       </div>
@@ -415,7 +415,7 @@ function openAddSubAdminModal(defaultRole) {
           <div class="form-group"><label class="form-label">Password *</label><input class="form-control" id="sa-password" type="password" placeholder="Strong password"/></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="sa-phone" placeholder="+91-98000-00000"/></div>
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="sa-phone" value="+91-" placeholder="+91-98000-00000"/></div>
           <div class="form-group">
             <label class="form-label">Staff Role</label>
             <select class="form-control" id="sa-role" onchange="document.getElementById('sa-class-row').style.display=this.value==='admission'?'none':'block'">
@@ -520,7 +520,7 @@ function openEditSubAdminModal(saId) {
           <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="esa-email" type="email" value="${sa.email}"/></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="esa-phone" value="${sa.phone||''}"/></div>
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="esa-phone" value="${sa.phone||''}" placeholder="+91-98000-00000"/></div>
           <div class="form-group">
             <label class="form-label">Assigned Class</label>
             <select class="form-control" id="esa-class">
@@ -735,7 +735,7 @@ function openAddParentModal() {
           <div class="form-group"><label class="form-label">Username *</label><input class="form-control" id="par-username" placeholder="e.g. rjohnson"/></div>
           <div class="form-group"><label class="form-label">Password *</label><input class="form-control" id="par-password" type="password" placeholder="Set password"/></div>
         </div>
-        <div class="form-group"><label class="form-label">Phone (for WhatsApp)</label><input class="form-control" id="par-phone" placeholder="+1-555-0000"/></div>
+        <div class="form-group"><label class="form-label">Phone (for WhatsApp)</label><input class="form-control" id="par-phone" value="+91-" placeholder="+91-98000-00000"/></div>
         <hr class="divider"/>
         <div class="form-group">
           <label class="form-label">Link Children (check all that apply)</label>
@@ -817,7 +817,7 @@ function openEditParentModal(pid) {
           <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="epar-email" value="${p.email}"/></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="epar-phone" value="${p.phone||''}"/></div>
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="epar-phone" value="${p.phone||''}" placeholder="+91-98000-00000"/></div>
           <div class="form-group"><label class="form-label">New Password</label><input class="form-control" id="epar-pass" type="password" placeholder="Leave blank to keep"/></div>
         </div>
       </div>
@@ -1036,7 +1036,7 @@ function renderSettingsTab() {
         </div>
         <div class="card">
           <div class="card-title" style="margin-bottom:16px"><i class="fas fa-phone" style="color:#059669"></i> Contact Details</div>
-          <div class="form-group"><label class="form-label">Primary Phone</label><input class="form-control" id="set-phone" value="${meta.schoolPhone || ''}"/></div>
+          <div class="form-group"><label class="form-label">Primary Phone</label><input class="form-control" id="set-phone" value="${meta.schoolPhone || ''}" placeholder="+91-98000-00000"/></div>
           <div class="form-group"><label class="form-label">Secondary Phone</label><input class="form-control" id="set-phone2" value="${meta.schoolPhone2 || ''}" placeholder="Optional alternate number"/></div>
           <div class="form-group"><label class="form-label">Email Address</label><input class="form-control" id="set-email" type="email" value="${meta.schoolEmail || ''}"/></div>
           <div class="form-group"><label class="form-label">Website</label><input class="form-control" id="set-website" value="${meta.schoolWebsite || ''}" placeholder="e.g. https://superkidsindia.com"/></div>
@@ -2062,7 +2062,7 @@ function renderMyProfile() {
           </div>
           <div class="form-group">
             <label class="form-label">Mobile Number <span style="color:#ef4444">*</span></label>
-            <input class="form-control" id="prof-phone" type="tel" value="${user.phone || ''}" placeholder="+1-555-0100" required/>
+            <input class="form-control" id="prof-phone" type="tel" value="${user.phone || ''}" placeholder="+91-98000-00000" required/>
             <div style="font-size:11px;color:#6B7A9D;margin-top:4px"><i class="fas fa-info-circle"></i> Required for password reset</div>
           </div>
           <div class="form-group">

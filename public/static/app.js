@@ -448,7 +448,11 @@ function renderLayout(activeTab, contentHtml, pageTitle = '', breadcrumb = '') {
     const pAllAnns = pChildren.reduce((arr, c) => { DB.getAnnouncements(c.classId, 'parent').forEach(a => { if (!arr.find(x => x.id === a.id)) arr.push(a); }); return arr; }, []);
     const pAnnBadge = Seen.count('ann', user.id, pAllAnns, a => a.date);
     const pEvtBadge = Seen.count('evt', user.id, data.events || [], e => e.createdAt || e.date);
-    const pUnreadMsgs = (data.messages || []).filter(m => m.to === user.id && !m.read).length;
+    // Only count unread messages from a teacher still reachable from the Messages page
+    // (a child's class/teacher can change after a message was sent, orphaning it otherwise —
+    // that left the badge permanently stuck with nothing to click to clear it).
+    const pCurrentTeacherIds = new Set(pChildren.map(c => c.classId ? (DB.getClassTeacher(c.classId) || {}).id : null).filter(Boolean));
+    const pUnreadMsgs = (data.messages || []).filter(m => m.to === user.id && !m.read && pCurrentTeacherIds.has(m.from)).length;
     const pGalBadge = Seen.count('gal', user.id, data.gallery || [], g => g.createdAt || g.date);
 
     navItems = [

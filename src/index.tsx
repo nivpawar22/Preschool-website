@@ -319,7 +319,7 @@ const Layout = ({ children, title = 'SuperKids India Preschool', description = '
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@200;300;400;600;700;800;900&family=Raleway+Dots&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/tailwind.css?v=1">
   <style>
     :root {
       --navy:        #0F2050;
@@ -364,12 +364,13 @@ const Layout = ({ children, title = 'SuperKids India Preschool', description = '
       font-size: 0.9rem;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      padding: 8px 14px;
+      padding: 8px 10px;
       border-radius: 8px;
       transition: all 0.25s;
       position: relative;
       color: #2A3B60;
       text-decoration: none;
+      white-space: nowrap;
     }
     .nav-link:hover  { color: #0F2050; background: #E8EDF5; }
     .nav-link.active { color: #0F2050; background: #E8EDF5; }
@@ -489,6 +490,7 @@ const Layout = ({ children, title = 'SuperKids India Preschool', description = '
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       text-decoration: none;
+      white-space: nowrap;
       display: inline-block;
       box-shadow: 0 4px 20px rgba(15,32,80,0.25);
       text-transform: uppercase;
@@ -824,9 +826,9 @@ const Navbar = (active: string) => `
           <a href="/gallery" class="nav-link ${active === 'gallery' ? 'active' : ''}" style="color:${active === 'gallery' ? '#0F2050' : '#2A3B60'}">Gallery</a>
           <a href="/contact" class="nav-link ${active === 'contact' ? 'active' : ''}" style="color:${active === 'contact' ? '#0F2050' : '#2A3B60'}">Contact</a>
           <a href="/assignments" class="nav-link ${active === 'assignments' ? 'active' : ''}" style="color:${active === 'assignments' ? '#0F2050' : '#2A3B60'}">Assignment</a>
-          <a href="/contact" class="btn-primary" style="font-size:0.82rem;padding:10px 22px;letter-spacing:1px;margin-left:12px">Enroll Now</a>
-          <a href="/parent-portal" class="nav-link ${active === 'portal' ? 'active' : ''}" style="color:#0F2050;border:1.5px solid #0F2050;border-radius:8px;padding:7px 13px;margin-left:6px">
-            <i class="fas fa-shield-alt" style="font-size:0.8rem;margin-right:4px"></i>Parent Portal
+          <a href="/contact" class="btn-primary" style="font-size:0.82rem;padding:10px 16px;letter-spacing:1px;margin-left:8px">Enroll Now</a>
+          <a href="/parent-portal" class="nav-link ${active === 'portal' ? 'active' : ''}" style="color:#0F2050;border:1.5px solid #0F2050;border-radius:8px;padding:7px 10px;margin-left:4px">
+            <i class="fas fa-shield-alt" style="font-size:0.8rem;margin-right:3px"></i>Parent Portal
           </a>
         </div>
 
@@ -3947,7 +3949,7 @@ app.get('/parent-portal', (c) => {
   <link rel="apple-touch-icon" href="/static/favicon-192.png"/>
   <link rel="icon" type="image/png" sizes="192x192" href="/static/favicon-192.png"/>
   <link rel="shortcut icon" href="/static/favicon-192.png"/>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/tailwind.css?v=1">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&family=Nunito:wght@400;600;700;800;900&family=Cinzel:wght@600;700;900&family=Bodoni+Moda:wght@700;900&display=swap" rel="stylesheet"/>

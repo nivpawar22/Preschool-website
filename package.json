@@ -3,7 +3,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && printf '_worker.js\\n_routes.json\\n' > dist/.assetsignore",
+    "build:css": "tailwindcss -i ./src/tailwind-input.css -o ./public/static/tailwind.css --minify",
+    "build": "npm run build:css && vite build && printf '_worker.js\\n_routes.json\\n' > dist/.assetsignore",
     "preview": "wrangler pages dev",
     "deploy": "npm run build && wrangler pages deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
@@ -14,6 +15,8 @@
   "devDependencies": {
     "@hono/vite-build": "^1.2.0",
     "@hono/vite-dev-server": "^0.18.2",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "vite": "^6.3.5",
     "wrangler": "^4.4.0"
   }

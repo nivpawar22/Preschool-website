@@ -2040,7 +2040,7 @@ function renderMyProfile() {
 
         <div style="display:flex;align-items:center;gap:20px;padding:20px;background:linear-gradient(135deg,#eef2ff,#fdf4ff);border-radius:14px;margin-bottom:24px">
           <div style="width:80px;height:80px;border-radius:50%;background:${user.avatar || '#1AA6CA'};display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(26,166,202,0.3)">
-            ${(user.name || '?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}
+            ${initials(user.name)}
           </div>
           <div>
             <div style="font-size:20px;font-weight:800;color:#1e293b">${user.name}</div>

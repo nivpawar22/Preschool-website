@@ -259,7 +259,11 @@ function deleteAnnouncementComment(annId, commentId) {
 
 // ---- Helpers ----
 function initials(name) {
-  return (name || '?').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const parts = (name || '?').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '?';
+  if (parts.length === 1) return parts[0][0].toUpperCase();
+  // First + last name initials only - a middle name should not show its own initial.
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
 function avatarHtml(name, color, size = '') {

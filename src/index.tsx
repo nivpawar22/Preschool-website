@@ -3981,14 +3981,14 @@ app.get('/parent-portal', (c) => {
   </div>
 
   <script src="/static/data.js?v=43"></script>
-  <script src="/static/app.js?v=47"></script>
+  <script src="/static/app.js?v=48"></script>
   <script src="/static/admin.js?v=43"></script>
-  <script src="/static/management.js?v=45"></script>
-  <script src="/static/parent.js?v=44"></script>
+  <script src="/static/management.js?v=46"></script>
+  <script src="/static/parent.js?v=45"></script>
   <script src="/static/admissions.js?v=44"></script>
   <script src="/static/accounting.js?v=43"></script>
-  <script src="/static/teacher.js?v=44"></script>
-  <script src="/static/teachers.js?v=44"></script>
+  <script src="/static/teacher.js?v=45"></script>
+  <script src="/static/teachers.js?v=45"></script>
   <script>
   (function(){
     var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
@@ -4706,6 +4706,7 @@ const SCHOOL_PRINT_FONTS_HTML =
   '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Bodoni+Moda:wght@700;900&display=swap" rel="stylesheet">'
 
 const SCHOOL_PRINT_HEADER_CSS = `
+.sph,.sph-gold-bar,.sph-top,.sph-contact{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sph{width:100%;font-family:'Poppins','Segoe UI',Arial,sans-serif;background:#fff;container-type:inline-size}
 .sph-gold-bar{height:6px;background:#c99b3a}
 .sph-top{display:flex;align-items:center;gap:24px;background:#141b4d;padding:22px 40px;flex-wrap:wrap}

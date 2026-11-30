@@ -4737,7 +4737,7 @@ window._printStudentDocDirect = function(studentId, docKey) {
     lhHtml +
     '<div class="content-area">' + bodyHtml + '<div class="footer">' + _mgEsc(meta.schoolName) + ' &bull; ' + _mgEsc((meta.schoolAddress||'').replace(/\n/g,' | ')) + '<br>This is a computer-generated document.</div></div>' +
     '</div>' +
-    '<script>window.onload=function(){window.print();};<\/script></body></html>';
+    '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script></body></html>';
 
   var win = window.open('', '_blank');
   if (win) { win.document.write(html); win.document.close(); }
@@ -5136,7 +5136,7 @@ window._printTeacherDocWithOpts = function(teacherId, docKey, opts) {
       '<div class="footer-note">This is a computer-generated document issued by ' + _mgEsc(sName) + '. For queries contact ' + _mgEsc(meta.schoolEmail || '') + '</div>' +
     '</div>' +
     '</div>' +
-    '<script>window.onload=function(){window.print();};<\/script></body></html>';
+    '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script></body></html>';
 
   var win = window.open('', '_blank');
   if (win) { win.document.write(html); win.document.close(); }

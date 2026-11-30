@@ -36,6 +36,7 @@ function schoolNameFontSizePx(name) {
 }
 
 const SCHOOL_PRINT_HEADER_CSS = `
+.sph,.sph-gold-bar,.sph-top,.sph-contact{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sph{width:100%;font-family:'Poppins','Segoe UI',Arial,sans-serif;background:#fff;container-type:inline-size}
 .sph-gold-bar{height:6px;background:#c99b3a}
 .sph-top{display:flex;align-items:center;gap:24px;background:#141b4d;padding:22px 40px;flex-wrap:wrap}

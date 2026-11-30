@@ -1126,7 +1126,7 @@ window.generateHRLetter = function(teacherId, letterType) {
       genericSigBlock+
       '<div class="footer-note" style="margin-top:24px">This is a computer-generated document issued by '+_escH(sName)+'. For queries contact '+_escH(meta.schoolEmail||'')+'</div>'+
     '</div>'+
-    '<script>window.onload=function(){window.print();}<\/script>'+
+    '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script>'+
   '</body></html>');
   win.document.close();
 };
@@ -1876,7 +1876,7 @@ window._printAttReport = function() {
     (detailRows || '<tr><td colspan="8" style="text-align:center;color:#999">No records for this month</td></tr>')+'</tbody></table>'+
     '<div class="footer-note">Computer-generated attendance report — '+(meta.schoolName||'SuperKids India Preschool')+'</div>'+
     '</div>'+
-    '<script>window.onload=function(){window.print();}<\/script>'+
+    '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script>'+
     '</body></html>');
   win.document.close();
 };
@@ -2139,7 +2139,7 @@ window.generateExitLetter = function(teacherId) {
       '</div>'+
       '<div class="footer-note">This is a computer-generated document. For queries contact '+_escH(meta.schoolEmail||'')+'</div>'+
     '</div>'+
-    '<script>window.onload=function(){window.print();}<\/script>'+
+    '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script>'+
     '</body></html>');
   win.document.close();
 

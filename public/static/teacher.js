@@ -799,13 +799,13 @@ window.teacherPrintSlip = function(id) {
         '</div>'+
         '<div class="footer-note">This is a computer-generated salary slip. No signature required.</div>'+
       '</div>'+
-      '<script>window.onload=function(){window.print();}<\/script></body></html>');
+      '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script></body></html>');
   } else {
     // Fallback if _skLetterhead not yet loaded
     win.document.write('<!DOCTYPE html><html><head><title>Salary Slip</title></head><body>'+
       '<h2>'+escHtml(meta.schoolName||'SuperKids India Preschool')+'</h2>'+
       '<p>NET PAY: ₹'+parseFloat(p.netAmount||0).toLocaleString('en-IN')+'</p>'+
-      '<script>window.onload=function(){window.print();}<\/script></body></html>');
+      '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script></body></html>');
   }
   win.document.close();
 };
@@ -834,7 +834,7 @@ window.teacherDownloadSalaryCert = function() {
       '</div>'+
       '<div class="footer-note">Computer-generated salary certificate — '+escHtml(sName)+'. Not valid without official stamp.</div>'+
     '</div>'+
-    '<script>window.onload=function(){window.print();}<\/script></body></html>');
+    '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script></body></html>');
   win.document.close();
 };
 
@@ -987,7 +987,7 @@ window.teacherPrintIssuedLetter = function(letterId) {
         '</div>'+
         '<div class="footer-note">Computer-generated document — '+escHtml(sName2)+'</div>'+
       '</div>'+
-      '<script>window.onload=function(){window.print();}<\/script></body></html>');
+      '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script></body></html>');
     win.document.close();
   }
 };
@@ -1127,7 +1127,7 @@ window.teacherDownloadExitDoc = function(type) {
         '</div>'+
         '<div class="footer-note">Computer-generated document — '+escHtml(sNameX)+'</div>'+
       '</div>'+
-      '<script>window.onload=function(){window.print();}<\/script></body></html>');
+      '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script></body></html>');
     win.document.close();
     DB.addHRLetter({id:'rl_'+Date.now(), teacherId:user.id, type:type, issuedDate:new Date().toISOString().slice(0,10), issuedBy:user.id, createdAt:new Date().toISOString()});
   }

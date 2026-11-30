@@ -1810,7 +1810,7 @@ window.printFeeReceipt = function(feeId) {
   </div>
   </div>
   <div class="footer">${meta.schoolName} &bull; ${meta.schoolAddress || ''} &bull; ${meta.schoolWebsite || ''}<br>This is a computer-generated receipt. No signature required.</div>
-  <script>window.onload=function(){window.print();};<\/script></body></html>`;
+  <script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script></body></html>`;
 
   const win = window.open('', '_blank');
   if (win) { win.document.write(html); win.document.close(); }
@@ -2510,7 +2510,7 @@ window.printAdmitCard = function(childId) {
   </div>
   </div>
   <div class="footer">${meta.schoolName} &bull; ${meta.schoolAddress || ''}<br>This is a computer-generated admit card.</div>
-  <script>window.onload=function(){window.print();};<\/script></body></html>`;
+  <script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script></body></html>`;
 
   const win = window.open('', '_blank');
   if (win) { win.document.write(html); win.document.close(); }
@@ -2554,7 +2554,7 @@ window.printBonafide = function(childId) {
   </div>
   </div>
   <div class="footer">${meta.schoolName} &bull; ${meta.schoolAddress || ''}<br>This is a computer-generated certificate.</div>
-  <script>window.onload=function(){window.print();};<\/script></body></html>`;
+  <script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script></body></html>`;
 
   const win = window.open('', '_blank');
   if (win) { win.document.write(html); win.document.close(); }
@@ -2598,7 +2598,7 @@ window.printCharacterCert = function(childId) {
   </div>
   </div>
   <div class="footer">${meta.schoolName} &bull; ${meta.schoolAddress || ''}<br>This is a computer-generated certificate.</div>
-  <script>window.onload=function(){window.print();};<\/script></body></html>`;
+  <script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script></body></html>`;
 
   const win = window.open('', '_blank');
   if (win) { win.document.write(html); win.document.close(); }

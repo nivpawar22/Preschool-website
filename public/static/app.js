@@ -650,25 +650,25 @@ function renderLogin() {
       <div class="login-card">
 
         <!-- Logo & Branding -->
-        <div style="text-align:center;margin-bottom:36px">
-          <div style="position:relative;display:inline-block;margin-bottom:18px">
+        <div style="text-align:center;margin-bottom:clamp(22px,7vw,36px)">
+          <div style="position:relative;display:inline-block;margin-bottom:clamp(12px,4vw,18px)">
             <img src="/static/logo.png" alt="SuperKids Logo"
-              style="width:110px;height:110px;border-radius:50%;object-fit:contain;border:3px solid rgba(196,137,58,0.6);box-shadow:0 8px 32px rgba(0,0,0,0.5),0 0 0 6px rgba(26,166,202,0.15);display:block;margin:0 auto;background:#fff"/>
-            <div style="position:absolute;bottom:2px;right:2px;width:20px;height:20px;background:#10b981;border-radius:50%;border:2px solid #0F2050;display:flex;align-items:center;justify-content:center">
-              <i class="fas fa-check" style="font-size:7px;color:#fff"></i>
+              style="width:clamp(76px,24vw,110px);height:clamp(76px,24vw,110px);border-radius:50%;object-fit:contain;border:3px solid rgba(196,137,58,0.6);box-shadow:0 8px 32px rgba(0,0,0,0.5),0 0 0 6px rgba(26,166,202,0.15);display:block;margin:0 auto;background:#fff"/>
+            <div style="position:absolute;bottom:2px;right:2px;width:clamp(16px,5vw,20px);height:clamp(16px,5vw,20px);background:#10b981;border-radius:50%;border:2px solid #0F2050;display:flex;align-items:center;justify-content:center">
+              <i class="fas fa-check" style="font-size:clamp(6px,1.6vw,7px);color:#fff"></i>
             </div>
           </div>
-          <h1 style="font-size:22px;font-weight:900;color:#fff;margin:0 0 6px;letter-spacing:-0.3px">SuperKids India Preschool</h1>
+          <h1 style="font-size:clamp(18px,5.6vw,22px);font-weight:900;color:#fff;margin:0 0 6px;letter-spacing:-0.3px">SuperKids India Preschool</h1>
           <p style="color:rgba(255,255,255,0.45);font-size:12px;margin:0;letter-spacing:0.5px;text-transform:uppercase">School Management Portal</p>
         </div>
 
         <!-- Welcome text -->
-        <div style="text-align:center;margin-bottom:28px">
+        <div style="text-align:center;margin-bottom:clamp(18px,6vw,28px)">
           <p style="color:rgba(255,255,255,0.6);font-size:14px;margin:0">Welcome back! Please sign in to continue.</p>
         </div>
 
         <!-- Username -->
-        <div style="margin-bottom:18px">
+        <div style="margin-bottom:clamp(14px,4vw,18px)">
           <label style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.55);display:block;margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase">
             Username
           </label>
@@ -682,7 +682,7 @@ function renderLogin() {
         </div>
 
         <!-- Password -->
-        <div style="margin-bottom:24px">
+        <div style="margin-bottom:clamp(18px,5vw,24px)">
           <label style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.55);display:block;margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase">
             Password
           </label>

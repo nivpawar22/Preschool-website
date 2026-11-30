@@ -607,10 +607,30 @@ const Layout = ({ children, title = 'SuperKids India Preschool', description = '
     #mobile-menu {
       max-height: 0; overflow: hidden; opacity: 0;
       transition: max-height 0.4s ease-in-out, opacity 0.3s ease;
+      padding-left: 16px; padding-right: 16px;
     }
-    #mobile-menu.open { max-height: 600px; opacity: 1; }
+    #mobile-menu.open { max-height: 600px; opacity: 1; padding-bottom: 16px; }
     #menu-btn { transition: transform 0.3s ease; }
     #menu-btn.open { transform: rotate(90deg); }
+
+    /* Nav show/hide does NOT depend on the Tailwind CDN script (hidden/md:flex/
+       md:hidden) finishing its runtime compile — on a slow connection, or if
+       cdn.tailwindcss.com is blocked by a network/ad-blocker, those utility
+       classes never apply and the full desktop nav list renders unstyled and
+       overflowing on phones ("top tabs misplaced"). These plain, self-contained
+       rules guarantee the header collapses to a hamburger below 768px either way. */
+    .nav-desktop { display: flex; align-items: center; gap: 4px; }
+    /* Fixed min-size so the button has a visible, tappable box even if its
+       icon glyph fails to render for any reason - it must never depend on
+       an icon font loading to have dimensions at all. */
+    #menu-btn { display: none; min-width: 44px; min-height: 44px; line-height: 1; }
+    @media (max-width: 767px) {
+      .nav-desktop { display: none !important; }
+      #menu-btn { display: inline-flex !important; align-items: center; justify-content: center; }
+    }
+    @media (min-width: 768px) {
+      #mobile-menu { display: none !important; }
+    }
 
     .badge {
       display: inline-block;
@@ -713,9 +733,10 @@ const Layout = ({ children, title = 'SuperKids India Preschool', description = '
       menuBtn.addEventListener('click', () => {
         const isOpen = mobileMenu.classList.toggle('open');
         menuBtn.classList.toggle('open', isOpen);
+        menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
         menuBtn.innerHTML = isOpen
-          ? '<i class="fas fa-times"></i>'
-          : '<i class="fas fa-bars"></i>';
+          ? '<span aria-hidden="true">&#10005;</span>'
+          : '<span aria-hidden="true">&#9776;</span>';
       });
     }
 
@@ -796,27 +817,27 @@ const Navbar = (active: string) => `
           </div>
         </a>
 
-        <div class="hidden md:flex items-center gap-1">
+        <div class="nav-desktop">
           <a href="/" class="nav-link ${active === 'home' ? 'active' : ''}" style="color:${active === 'home' ? '#0F2050' : '#2A3B60'}">Home</a>
           <a href="/about" class="nav-link ${active === 'about' ? 'active' : ''}" style="color:${active === 'about' ? '#0F2050' : '#2A3B60'}">About</a>
           <a href="/programs" class="nav-link ${active === 'programs' ? 'active' : ''}" style="color:${active === 'programs' ? '#0F2050' : '#2A3B60'}">Programs</a>
           <a href="/gallery" class="nav-link ${active === 'gallery' ? 'active' : ''}" style="color:${active === 'gallery' ? '#0F2050' : '#2A3B60'}">Gallery</a>
           <a href="/contact" class="nav-link ${active === 'contact' ? 'active' : ''}" style="color:${active === 'contact' ? '#0F2050' : '#2A3B60'}">Contact</a>
           <a href="/assignments" class="nav-link ${active === 'assignments' ? 'active' : ''}" style="color:${active === 'assignments' ? '#0F2050' : '#2A3B60'}">Assignment</a>
-          <a href="/contact" class="btn-primary ml-3" style="font-size:0.82rem;padding:10px 22px;letter-spacing:1px">Enroll Now</a>
+          <a href="/contact" class="btn-primary" style="font-size:0.82rem;padding:10px 22px;letter-spacing:1px;margin-left:12px">Enroll Now</a>
           <a href="/parent-portal" class="nav-link ${active === 'portal' ? 'active' : ''}" style="color:#0F2050;border:1.5px solid #0F2050;border-radius:8px;padding:7px 13px;margin-left:6px">
-            <i class="fas fa-shield-alt mr-1" style="font-size:0.8rem"></i>Parent Portal
+            <i class="fas fa-shield-alt" style="font-size:0.8rem;margin-right:4px"></i>Parent Portal
           </a>
         </div>
 
-        <button id="menu-btn" class="md:hidden" style="color:#0F2050;font-size:1.6rem;background:none;border:none;cursor:pointer">
-          <i class="fas fa-bars"></i>
+        <button id="menu-btn" style="color:#0F2050;font-size:1.6rem;background:none;border:none;cursor:pointer" aria-label="Open menu">
+          <span aria-hidden="true">&#9776;</span>
         </button>
       </div>
     </div>
   </div>
 
-  <div id="mobile-menu" class="md:hidden px-4 pb-4" style="background:#ffffff;border-bottom:2px solid #DCE1EF">
+  <div id="mobile-menu" style="background:#ffffff;border-bottom:2px solid #DCE1EF">
     <div style="display:flex;align-items:center;gap:10px;padding:12px 12px 8px;border-bottom:1px solid #DCE1EF;margin-bottom:8px">
       <img src="/static/logo.png" style="height:52px;width:52px;object-fit:contain" alt="SuperKids"/>
       <div>

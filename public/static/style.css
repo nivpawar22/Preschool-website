@@ -646,6 +646,25 @@ select.form-control   { cursor: pointer; }
   .grid-4, .grid-3 { grid-template-columns: 1fr; }
 }
 
+/* ---- Hardcoded N-column stat-row grids (accounting/admin/management/teacher
+   dashboards) that don't use .grid-3/.grid-4 and so don't collapse on their own.
+   Excludes .info-grid/.summary/.sigs, which are print-template CSS classes for
+   paper-sized documents and should stay fixed. ---- */
+@media (max-width: 600px) {
+  [style*="grid-template-columns:repeat(3,1fr)"],
+  [style*="grid-template-columns:repeat(4,1fr)"],
+  [style*="grid-template-columns:repeat(5,1fr)"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 380px) {
+  [style*="grid-template-columns:repeat(3,1fr)"],
+  [style*="grid-template-columns:repeat(4,1fr)"],
+  [style*="grid-template-columns:repeat(5,1fr)"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 .rotate-90 { transform: rotate(90deg); }
 
 /* ---- WhatsApp float ---- */
@@ -753,12 +772,14 @@ select.form-control   { cursor: pointer; }
 .mtab-item.active { color: #1AA6CA; }
 .mtab-icon { position: relative; font-size: 18px; line-height: 1; }
 .mtab-label {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
-  max-width: 100%;
-  white-space: nowrap;
+  text-align: center;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .mtab-dot { position: absolute; top: -3px; right: -6px; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; border: 1.5px solid #fff; }
 

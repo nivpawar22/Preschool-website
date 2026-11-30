@@ -516,6 +516,7 @@ const Layout = ({ children, title = 'SuperKids India Preschool', description = '
       text-decoration: none;
       display: inline-block;
       text-transform: uppercase;
+      white-space: nowrap;
     }
     .btn-secondary:hover {
       background: #E8EDF5;
@@ -1529,7 +1530,7 @@ app.get('/programs', (c) => {
         <div class="section-accent" style="margin:0 auto 1rem"></div>
         <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:#0F2050;font-weight:800;margin-bottom:1rem">Enquire About Fees</h2>
         <p style="color:#6B7A9D;font-size:1rem;line-height:1.8;margin-bottom:2rem">For fee details and admissions, please get in touch with us directly. We'd love to have your little superhero join our family!</p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px">
           <a href="tel:+919822977644" class="btn-primary" style="display:inline-flex;align-items:center;justify-content:center;gap:8px">
             <i class="fas fa-phone"></i> (+91) 9822-977-644
           </a>

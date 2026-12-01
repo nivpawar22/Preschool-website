@@ -61,13 +61,16 @@ const SCHOOL_PRINT_HEADER_CSS = `
 @container (max-width: 700px){
   .sph-top{padding:14px 18px;gap:14px}
   .sph-logo{width:56px;height:56px}
-  .sph-motto{display:none}
+  .sph-motto{max-width:130px}
+  .sph-sanskrit{font-size:12px}
+  .sph-tagline{display:none}
   .sph-sub{font-size:11px;letter-spacing:2px}
   .sph-contact{padding:10px 18px;gap:12px}
   .sph-crow,.sph-crow-r{font-size:11px}
 }
 @container (max-width: 420px){
   .sph-name{font-size:16px !important}
+  .sph-motto{display:none}
 }
 `;
 

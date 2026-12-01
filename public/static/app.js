@@ -36,18 +36,18 @@ function schoolNameFontSizePx(name) {
 }
 
 const SCHOOL_PRINT_HEADER_CSS = `
-.sph,.sph-gold-bar,.sph-top,.sph-motto-row,.sph-contact{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sph,.sph-gold-bar,.sph-top,.sph-contact{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sph{width:100%;font-family:'Poppins','Segoe UI',Arial,sans-serif;background:#fff;container-type:inline-size}
 .sph-gold-bar{height:6px;background:#c99b3a}
-.sph-top{display:flex;align-items:center;gap:24px;background:#141b4d;padding:22px 40px 10px;flex-wrap:wrap}
+.sph-top{display:flex;align-items:center;gap:24px;background:#141b4d;padding:22px 40px;flex-wrap:wrap}
 .sph-logo{width:88px;height:88px;flex-shrink:0;border-radius:50%;overflow:hidden;border:3px solid #c99b3a;background:#141b4d}
 .sph-logo img{width:100%;height:100%;object-fit:contain}
 .sph-titles{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
 .sph-name{font-family:'Bodoni Moda',serif;font-weight:700;letter-spacing:.5px;color:#fff;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .sph-sub{font-family:'Cinzel',serif;font-weight:600;font-size:15px;letter-spacing:3px;color:#d8a13e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.sph-motto-row{background:#141b4d;text-align:right;padding:2px 40px 18px}
-.sph-sanskrit{font-family:'Cinzel',serif;font-weight:700;font-size:26px;color:#d8a13e}
-.sph-tagline{font-family:'Poppins','Segoe UI',Arial,sans-serif;font-size:14px;color:#c8ccdd;line-height:1.4;margin-top:4px}
+.sph-motto{margin-left:auto;max-width:260px;text-align:right;flex-shrink:0}
+.sph-sanskrit{font-family:'Cinzel',serif;font-weight:700;font-size:18px;color:#d8a13e;white-space:nowrap}
+.sph-tagline{font-family:'Poppins','Segoe UI',Arial,sans-serif;font-size:11px;color:#c8ccdd;line-height:1.35;margin-top:4px}
 .sph-contact{display:flex;justify-content:space-between;align-items:flex-start;background:#dbaa8b;padding:12px 40px;gap:24px;flex-wrap:wrap}
 .sph-cleft{display:flex;flex-direction:column;gap:2px;min-width:0}
 .sph-crow,.sph-crow-r{display:flex;align-items:center;gap:7px;font-weight:700;color:#141b4d;font-size:12px;font-family:'Times New Roman';line-height:1.5}
@@ -58,19 +58,20 @@ const SCHOOL_PRINT_HEADER_CSS = `
 .sph-cright>div{line-height:1.5}
 .sph-crow-r{justify-content:flex-end}
 @container (max-width: 700px){
-  .sph-top{padding:14px 18px 6px;gap:14px}
+  .sph-top{padding:14px 18px;gap:14px}
   .sph-logo{width:56px;height:56px}
-  .sph-motto-row{padding:2px 18px 12px}
-  .sph-sanskrit{font-size:19px}
-  .sph-tagline{font-size:11px}
+  .sph-motto{max-width:170px}
+  .sph-sanskrit{font-size:14px;white-space:normal}
+  .sph-tagline{font-size:9.5px}
   .sph-sub{font-size:11px;letter-spacing:2px}
   .sph-contact{padding:10px 18px;gap:12px}
   .sph-crow,.sph-crow-r{font-size:11px}
 }
 @container (max-width: 420px){
   .sph-name{font-size:16px !important}
-  .sph-sanskrit{font-size:15px}
-  .sph-tagline{font-size:10px}
+  .sph-motto{max-width:120px}
+  .sph-sanskrit{font-size:11px}
+  .sph-tagline{font-size:8px}
 }
 `;
 
@@ -97,10 +98,10 @@ function schoolPrintHeaderHtml(subtitle) {
       <div class="sph-name" style="font-size:${nameFontSize}px">${schoolName}</div>
       <div class="sph-sub">${(subtitle || '').toUpperCase()}</div>
     </div>
-  </div>
-  <div class="sph-motto-row">
-    <div class="sph-sanskrit">।सा विद्या या विमुक्तये।</div>
-    <div class="sph-tagline">True education is that which liberates the mind, develops character, and inspires wisdom</div>
+    <div class="sph-motto">
+      <div class="sph-sanskrit">।सा विद्या या विमुक्तये।</div>
+      <div class="sph-tagline">True education is that which liberates the mind, develops character, and inspires wisdom</div>
+    </div>
   </div>
   <div class="sph-contact">
     <div class="sph-cleft">

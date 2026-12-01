@@ -31,6 +31,7 @@ function renderManagement() {
       { id: 'adm-reports', label: 'Reports', icon: 'fa-chart-bar' },
       { id: 'letterhead', label: 'Letter Head', icon: 'fa-file-alt' },
       { id: 'documents', label: 'Documents', icon: 'fa-file-alt' },
+      { id: 'blank-forms', label: 'Blank Forms', icon: 'fa-file-signature' },
     ]},
     { label: 'Student Portal', color: '#10b981', tabs: [
       { id: 'exam-manager', label: 'Exam Schedule', icon: 'fa-clipboard-list' },
@@ -59,6 +60,7 @@ function renderManagement() {
     'adm-reports': renderAdmReportsTab(),
     letterhead: renderLetterheadTab(),
     documents: renderDocumentsTab(),
+    'blank-forms': renderBlankFormsTab(),
     'exam-manager': renderExamManagerTab(),
     'meal-manager': renderMealManagerTab(),
     'fee-manager': renderFeeManagerTab(),
@@ -4415,6 +4417,28 @@ window._updateGrievanceStatus = function(id, status) {
 // ============================================================
 // DOCUMENTS TAB
 // ============================================================
+
+// ---- Blank Forms (printable, un-filled, watermarked with the school logo) ----
+function renderBlankFormsTab() {
+  var cards = [
+    { title: 'Admission Inquiry Form', desc: 'A blank form for taking down a walk-in or phone inquiry on paper — name, contact details, interested class, source and follow-up.', icon: 'fa-clipboard-question', color: '#1AA6CA', action: 'printBlankInquiryForm()' },
+    { title: 'Student Admission Form', desc: 'The full blank admission form — student, parent, address, emergency contact, medical info and kit selection — for a parent to fill by hand.', icon: 'fa-file-signature', color: '#0F2050', action: 'printBlankAdmissionForm()' },
+  ];
+  return '<div class="card"><div class="card-header"><div class="card-title"><i class="fas fa-file-signature" style="color:#C4893A"></i> Blank Forms</div></div>' +
+    '<div style="padding:16px">' +
+      '<p style="font-size:13px;color:#6B7A9D;margin:0 0 20px">Print a blank, un-filled copy of either form — each page carries a large, faint SuperKids India watermark and the standard navy page border, ready to hand to a parent or keep at the front desk.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">' +
+        cards.map(function(c) {
+          return '<div style="border:1.5px solid #DCE1EF;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px">' +
+            '<div style="width:44px;height:44px;border-radius:12px;background:' + c.color + '18;display:flex;align-items:center;justify-content:center"><i class="fas ' + c.icon + '" style="color:' + c.color + ';font-size:18px"></i></div>' +
+            '<div style="font-size:15px;font-weight:800;color:#0F1E3D">' + c.title + '</div>' +
+            '<div style="font-size:12.5px;color:#6B7A9D;line-height:1.6;flex:1">' + c.desc + '</div>' +
+            '<button class="btn btn-primary" style="align-self:flex-start" onclick="' + c.action + '"><i class="fas fa-print" style="margin-right:6px"></i>Print Blank Form</button>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+    '</div></div>';
+}
 
 if (typeof window._docSubTab === 'undefined') window._docSubTab = 'students';
 if (typeof window._docClassId === 'undefined') window._docClassId = '';

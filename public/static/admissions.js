@@ -851,8 +851,9 @@ function printAdmForm() {
   var win=window.open('','_blank','width=900,height=700');
   var now=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
   win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8">' + SCHOOL_PRINT_FONTS_HTML + '<title>Admission Form</title><style>' +
-    '@page{margin:6mm}' +
+    '@page{size:A4;margin:15mm}' +
     'body{font-family:Arial,sans-serif;font-size:12px;color:#0F1E3D;padding:0;max-width:800px;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact;color-adjust:exact}' +
+    '.page-wrap{border:2px solid #141b4d;margin:8px;padding:0}' +
     '.ft{text-align:center;font-size:13px;font-weight:bold;border:2px solid #141b4d;padding:6px;margin:8px 14px;background-color:#E8EDF5}' +
     '.sec{margin:0 14px 8px;border:1px solid #ddd;border-radius:4px}' +
     '.sh{background-color:#141b4d;color:#fff;padding:5px 12px;font-weight:bold;font-size:12px}' +
@@ -864,6 +865,7 @@ function printAdmForm() {
     '.sh{background-color:#141b4d!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;color-adjust:exact!important}' +
     '.ft{background-color:#E8EDF5!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;color-adjust:exact!important}}' +
   '</style></head><body>'+
+    '<div class="page-wrap">'+
     schoolPrintHeaderHtml('Student Admission Form') +
     '<div class="ft">Academic Year '+((_adm.academicConfig&&_adm.academicConfig.currentYear)||getAcademicYear())+'</div>'+
     '<div class="sec"><div class="sh">Student Information</div>'+
@@ -896,6 +898,7 @@ function printAdmForm() {
     '<div class="sigs"><div class="sl"><div class="sl-name">Parent / Guardian Signature</div></div><div class="sl"><div class="sl-name">Admission Admin</div></div><div class="sl"><div class="sl-name">'+principal+'</div></div></div>'+
     '<div style="text-align:right;font-size:9px;color:#aaa;padding:4px 14px">Date: '+now+'</div>'+
   '<div class="footer">'+schoolName+' | '+schoolAddr.replace(/\n/g, ', ')+(website?' | '+website:'')+'</div>'+
+  '</div>'+
   '</body></html>');
   win.document.close(); setTimeout(function(){win.print();},500);
 }
@@ -1118,8 +1121,9 @@ function printReceipt(payId) {
     var now=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
     var win=window.open('','_blank','width=700,height=620');
     win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8">' + SCHOOL_PRINT_FONTS_HTML + '<title>Receipt '+(d.receiptNo||'')+'</title><style>' +
-      '@page{margin:6mm}' +
+      '@page{size:A4;margin:15mm}' +
       'body{font-family:Arial,sans-serif;font-size:13px;color:#0F1E3D;padding:0;max-width:600px;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact;color-adjust:exact}' +
+      '.page-wrap{border:2px solid #141b4d;margin:8px;padding:0}' +
       '.rt{text-align:center;padding:8px;font-size:14px;font-weight:800;letter-spacing:0.5px;background-color:#E8EDF5;color:#141b4d;border-bottom:3px solid #141b4d}' +
       '.ig{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #ddd}' +
       '.ic{padding:8px 12px;border-bottom:1px solid #eee;border-right:1px solid #eee}' +
@@ -1139,6 +1143,7 @@ function printReceipt(payId) {
       '.ft th{background-color:#F8F9FB!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;color-adjust:exact!important}' +
       '.ftr{background-color:#F8F9FB!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;color-adjust:exact!important}}' +
     '</style></head><body>'+
+      '<div class="page-wrap">'+
       schoolPrintHeaderHtml('Fee Payment Receipt') +
       '<div class="rt">PAYMENT RECEIPT</div>'+
       '<div class="ig">'+
@@ -1152,6 +1157,7 @@ function printReceipt(payId) {
       '<div class="ftr"><div><div class="sl"></div><div class="slbl">Accountant Signature</div></div><div><div class="stmp"></div></div><div><div class="sl"></div><div class="slbl">'+principal+'</div></div></div>'+
       '<div style="text-align:center;font-size:10px;color:#aaa;padding:6px">Computer-generated receipt. Printed: '+now+'</div>'+
     '<div class="footer">'+schoolName+' | '+schoolAddr.replace(/\n/g, ', ')+(website?' | '+website:'')+'</div>'+
+    '</div>'+
     '</body></html>');
     win.document.close(); setTimeout(function(){win.print();},500);
   }).catch(function(){showToast('Failed to load receipt','error');});

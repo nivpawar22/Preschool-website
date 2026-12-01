@@ -1139,6 +1139,8 @@ function printFinalResult(childId) {
 <html><head><meta charset="UTF-8"/>${SCHOOL_PRINT_FONTS_HTML}<title>Final Result – ${child.name}</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;color-adjust:exact}
+@page{size:A4;margin:15mm}
+.page-wrap{border:2px solid #141b4d;margin:8px;padding:0}
 body{font-family:Arial,sans-serif;color:#0F1E3D;padding:0;background:#fff}
 .doc-body{padding:20px}
 .lh-doc-title{background:#141b4d;color:#d8a13e;text-align:center;padding:10px 26px;font-size:13px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;margin-bottom:18px}
@@ -1179,6 +1181,7 @@ td{padding:9px 12px;border-bottom:1px solid #f1f5f9;font-size:13px}
   .no-print{display:none}
 }
 </style></head><body>
+<div class="page-wrap">
 ${schoolPrintHeaderHtml('Final Result Card')}
 <div class="doc-body">
 <div class="lh-doc-title">Academic Year ${academicYear}</div>
@@ -1215,7 +1218,8 @@ ${schoolPrintHeaderHtml('Final Result Card')}
 </div>
 </div>
 <div class="result-footer">${schoolMeta.schoolName}${schoolMeta.schoolAddress ? ' | ' + schoolMeta.schoolAddress : ''}${schoolMeta.schoolWebsite ? ' | ' + schoolMeta.schoolWebsite : ''}</div>
-<script>window.onload=()=>{window.print();};<\/script>
+</div>
+<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script>
 </body></html>`;
 
   // Capture chart image from live canvas if available
@@ -1775,7 +1779,10 @@ window.printFeeReceipt = function(feeId) {
   const cls = student ? DB.getClass(student.classId) : null;
 
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"/>${SCHOOL_PRINT_FONTS_HTML}<title>Fee Receipt</title>
-  <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;padding:0;color:#0F1E3D;background:#fff}
+  <style>*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:15mm}
+  .page-wrap{border:2px solid #141b4d;margin:8px;padding:0}
+  body{font-family:Arial,sans-serif;padding:0;color:#0F1E3D;background:#fff}
   .doc-body{padding:30px}
   .title{text-align:center;font-size:16px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;padding:10px;background:#141b4d;color:#d8a13e;border-radius:6px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
@@ -1788,6 +1795,7 @@ window.printFeeReceipt = function(feeId) {
   .sig-line{height:50px;border-bottom:1.5px solid #0F1E3D;margin-bottom:6px}
   .sig-label{font-size:12px;font-weight:700;text-align:center}
   @media print{.doc-body{padding:10px}.no-print{display:none}}</style></head><body>
+  <div class="page-wrap">
   ${schoolPrintHeaderHtml('Fee Payment Receipt')}
   <div class="doc-body">
   <div class="grid">
@@ -1810,6 +1818,7 @@ window.printFeeReceipt = function(feeId) {
   </div>
   </div>
   <div class="footer">${meta.schoolName} &bull; ${meta.schoolAddress || ''} &bull; ${meta.schoolWebsite || ''}<br>This is a computer-generated receipt. No signature required.</div>
+  </div>
   <script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script></body></html>`;
 
   const win = window.open('', '_blank');
@@ -2472,7 +2481,10 @@ window.printAdmitCard = function(childId) {
   const exams = DB.getExams(child.classId);
 
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"/>${SCHOOL_PRINT_FONTS_HTML}<title>Admit Card – ${child.name}</title>
-  <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;padding:0;color:#0F1E3D;background:#fff}
+  <style>*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:15mm}
+  .page-wrap{border:2px solid #141b4d;margin:8px;padding:0}
+  body{font-family:Arial,sans-serif;padding:0;color:#0F1E3D;background:#fff}
   .doc-body{padding:24px}
   .doc-title{background:#141b4d;color:#d8a13e;text-align:center;padding:9px;font-size:14px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
   .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;border:1px solid #DCE1EF;border-radius:8px;padding:14px;background:#F8F9FB}
@@ -2487,6 +2499,7 @@ window.printAdmitCard = function(childId) {
   .sig-label{font-size:11px;font-weight:700;text-align:center}
   .footer{font-size:10px;color:#6B7A9D;text-align:center;border-top:1px solid #DCE1EF;padding-top:10px;margin-top:14px}
   @media print{.doc-body{padding:6px}.no-print{display:none}}</style></head><body>
+  <div class="page-wrap">
   ${schoolPrintHeaderHtml('Admit Card')}
   <div class="doc-body">
   <div class="doc-title">Academic Year ${getAcademicYear ? getAcademicYear() : '2025-26'}</div>
@@ -2510,6 +2523,7 @@ window.printAdmitCard = function(childId) {
   </div>
   </div>
   <div class="footer">${meta.schoolName} &bull; ${meta.schoolAddress || ''}<br>This is a computer-generated admit card.</div>
+  </div>
   <script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script></body></html>`;
 
   const win = window.open('', '_blank');
@@ -2525,7 +2539,10 @@ window.printBonafide = function(childId) {
   const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"/>${SCHOOL_PRINT_FONTS_HTML}<title>Bonafide Certificate</title>
-  <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;padding:0;color:#0F1E3D;background:#fff}
+  <style>*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:15mm}
+  .page-wrap{border:2px solid #141b4d;margin:8px;padding:0}
+  body{font-family:Arial,sans-serif;padding:0;color:#0F1E3D;background:#fff}
   .doc-body{padding:30px}
   .doc-title{text-align:center;font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:2px;margin-bottom:20px;border-bottom:2px solid #141b4d;padding-bottom:10px;color:#141b4d}
   .body{font-size:14px;line-height:2;color:#0F1E3D;margin-bottom:20px}
@@ -2535,6 +2552,7 @@ window.printBonafide = function(childId) {
   .footer{font-size:10px;color:#6B7A9D;text-align:center;border-top:1px solid #DCE1EF;padding-top:10px;margin-top:20px}
   .seal{width:90px;height:90px;border-radius:50%;border:2px dashed #DCE1EF;display:flex;align-items:center;justify-content:center;font-size:9px;color:#94a3b8;text-align:center;margin-left:auto}
   @media print{.doc-body{padding:10px}}</style></head><body>
+  <div class="page-wrap">
   ${schoolPrintHeaderHtml('Bonafide Certificate')}
   <div class="doc-body">
   <div class="doc-title">Bonafide Certificate</div>
@@ -2554,6 +2572,7 @@ window.printBonafide = function(childId) {
   </div>
   </div>
   <div class="footer">${meta.schoolName} &bull; ${meta.schoolAddress || ''}<br>This is a computer-generated certificate.</div>
+  </div>
   <script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script></body></html>`;
 
   const win = window.open('', '_blank');
@@ -2569,7 +2588,10 @@ window.printCharacterCert = function(childId) {
   const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"/>${SCHOOL_PRINT_FONTS_HTML}<title>Character Certificate</title>
-  <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;padding:0;color:#0F1E3D;background:#fff}
+  <style>*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:15mm}
+  .page-wrap{border:2px solid #141b4d;margin:8px;padding:0}
+  body{font-family:Arial,sans-serif;padding:0;color:#0F1E3D;background:#fff}
   .doc-body{padding:30px}
   .doc-title{text-align:center;font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:2px;margin-bottom:20px;border-bottom:2px solid #141b4d;padding-bottom:10px;color:#141b4d}
   .body{font-size:14px;line-height:2;color:#0F1E3D;margin-bottom:20px}
@@ -2579,6 +2601,7 @@ window.printCharacterCert = function(childId) {
   .footer{font-size:10px;color:#6B7A9D;text-align:center;border-top:1px solid #DCE1EF;padding-top:10px;margin-top:20px}
   .seal{width:90px;height:90px;border-radius:50%;border:2px dashed #DCE1EF;display:flex;align-items:center;justify-content:center;font-size:9px;color:#94a3b8;text-align:center;margin-left:auto}
   @media print{.doc-body{padding:10px}}</style></head><body>
+  <div class="page-wrap">
   ${schoolPrintHeaderHtml('Character Certificate')}
   <div class="doc-body">
   <div class="doc-title">Character Certificate</div>
@@ -2598,6 +2621,7 @@ window.printCharacterCert = function(childId) {
   </div>
   </div>
   <div class="footer">${meta.schoolName} &bull; ${meta.schoolAddress || ''}<br>This is a computer-generated certificate.</div>
+  </div>
   <script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script></body></html>`;
 
   const win = window.open('', '_blank');

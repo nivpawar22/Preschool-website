@@ -3005,8 +3005,9 @@ window.printFeeStructure = function() {
 
   var win = window.open('', '_blank', 'width=900,height=750');
   win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8">' + SCHOOL_PRINT_FONTS_HTML + '<title>Class-wise Fee Structure – ' + schoolName + '</title><style>' +
-    '@page{margin:6mm}' +
+    '@page{size:A4;margin:15mm}' +
     'body{font-family:Arial,sans-serif;font-size:13px;color:#1a1a2e;margin:0;padding:0;max-width:900px;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact;color-adjust:exact}' +
+    '.page-wrap{border:2px solid #141b4d;margin:8px;padding:0}' +
     '.admission-banner{text-align:center;padding:12px 20px 4px}' +
     '.admission-badge{display:inline-block;padding:8px 26px;background:#141b4d;color:#d8a13e;font-family:Arial,sans-serif;font-size:16px;font-weight:900;letter-spacing:0.12em;border-radius:8px;border:2px solid #d8a13e;text-transform:uppercase}' +
     '.year-line{text-align:center;font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#141b4d;margin-top:8px}' +
@@ -3020,6 +3021,7 @@ window.printFeeStructure = function() {
     '@media print{body{max-width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact;color-adjust:exact}' +
     '.board-title{background:#141b4d!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;color-adjust:exact!important}}' +
   '</style></head><body>' +
+    '<div class="page-wrap">' +
     schoolPrintHeaderHtml('Class-wise Fee Structure') +
     (admissionsOpen
       ? '<div class="admission-banner"><span class="admission-badge">Admissions Open</span><div class="year-line">Academic Year ' + year + '</div></div>'
@@ -3030,6 +3032,7 @@ window.printFeeStructure = function() {
       '<tbody>' + rowsHtml + '</tbody></table>' +
     '</div>' +
   '<div class="footer">' + schoolName + ' | ' + address.replace(/\n/g, ', ') + (website ? ' | ' + website : '') + '</div>' +
+  '</div>' +
   '</body></html>');
   win.document.close();
   setTimeout(function() { win.print(); }, 500);
@@ -3391,14 +3394,16 @@ window.printLetterhead = function() {
 
   var win = window.open('', '_blank', 'width=820,height=700');
   win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8">' + SCHOOL_PRINT_FONTS_HTML + '<title>Letter Head – '+schoolName+'</title><style>' +
-    '@page{margin:6mm}' +
+    '@page{size:A4;margin:15mm}' +
     'body{font-family:Arial,sans-serif;font-size:13px;color:#1a1a2e;margin:0;padding:0;max-width:800px;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact;color-adjust:exact}' +
+    '.page-wrap{border:2px solid #141b4d;margin:8px;padding:0}' +
     '.body{padding:28px}' +
     '.sig-line{height:50px;border-bottom:1.5px solid #141b4d;width:180px;margin-bottom:5px}' +
     '.stamp{width:72px;height:72px;border:2px dashed #141b4d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#141b4d;text-align:center;line-height:1.4}' +
     '.footer{text-align:center;font-size:10px;color:#555;padding:6px 28px;margin-top:6px}' +
     '@media print{body{max-width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact;color-adjust:exact}}' +
   '</style></head><body>' +
+    '<div class="page-wrap">' +
     schoolPrintHeaderHtml('Official School Correspondence') +
     '<div class="body">' +
       '<div style="text-align:right;font-size:12px;color:#555;margin-bottom:20px">Date: '+today+'</div>' +
@@ -3415,6 +3420,7 @@ window.printLetterhead = function() {
       '</div>' +
     '</div>' +
   '<div class="footer">'+schoolName+' | '+address.replace(/\n/g, ', ')+(website ? ' | '+website : '')+'</div>' +
+  '</div>' +
   '</body></html>');
   win.document.close();
   setTimeout(function(){ win.print(); }, 500);

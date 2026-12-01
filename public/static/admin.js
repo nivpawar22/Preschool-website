@@ -3506,6 +3506,8 @@ function printAdminResult(studentId, type) {
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"/>${SCHOOL_PRINT_FONTS_HTML}<title>${docTitle} – ${student.name}</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+@page{size:A4;margin:15mm}
+.page-wrap{border:2px solid #141b4d;margin:8px;padding:0}
 body{font-family:Arial,sans-serif;color:#0F1E3D;padding:0;background:#fff}
 .doc-body{padding:24px}
 .report-title{text-align:center;font-size:13px;color:#141b4d;font-weight:700;letter-spacing:.5px;margin-bottom:16px}
@@ -3529,6 +3531,7 @@ td{padding:9px 12px;border-bottom:1px solid #f1f5f9;font-size:13px}
 .result-footer{text-align:center;font-size:10px;color:#555;padding:6px 0;margin-top:8px;border-top:1px solid #DCE1EF}
 @media print{.doc-body{padding:2px;font-size:12px}.no-print{display:none}}
 </style></head><body>
+<div class="page-wrap">
 ${schoolPrintHeaderHtml(docTitle)}
 <div class="doc-body">
 <div class="report-title">Academic Year ${academicYear}</div>
@@ -3547,7 +3550,8 @@ ${tableHtml}
 </div>
 </div>
 <div class="result-footer">${meta.schoolName||'SuperKids India Preschool'}${meta.schoolAddress?' | '+meta.schoolAddress:''}${meta.schoolWebsite?' | '+meta.schoolWebsite:' | https://superkidsindia.com'}</div>
-<script>window.onload=()=>{window.print();};<\/script>
+</div>
+<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}};<\/script>
 </body></html>`;
 
   const win = window.open('', '_blank');

@@ -3982,13 +3982,13 @@ app.get('/parent-portal', (c) => {
 
   <script src="/static/data.js?v=43"></script>
   <script src="/static/app.js?v=48"></script>
-  <script src="/static/admin.js?v=43"></script>
-  <script src="/static/management.js?v=46"></script>
-  <script src="/static/parent.js?v=45"></script>
-  <script src="/static/admissions.js?v=44"></script>
+  <script src="/static/admin.js?v=44"></script>
+  <script src="/static/management.js?v=47"></script>
+  <script src="/static/parent.js?v=46"></script>
+  <script src="/static/admissions.js?v=45"></script>
   <script src="/static/accounting.js?v=43"></script>
-  <script src="/static/teacher.js?v=45"></script>
-  <script src="/static/teachers.js?v=45"></script>
+  <script src="/static/teacher.js?v=46"></script>
+  <script src="/static/teachers.js?v=46"></script>
   <script>
   (function(){
     var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
@@ -4843,6 +4843,11 @@ ${SCHOOL_PRINT_HEADER_CSS}
   .ft th,.ft td{padding:7px 10px;font-size:12px}
   .tr-total{font-size:13px}
   .footer{padding:10px 12px;font-size:10px}
+}
+@media print{
+  @page{size:A4;margin:15mm}
+  body{background:#fff;padding:0}
+  .wrap{border:2px solid #141b4d;border-radius:0;box-shadow:none;margin:8px;max-width:none}
 }
 </style></head><body>
 <div class="wrap">

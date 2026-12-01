@@ -822,8 +822,10 @@ window._delHRLetterFromModal = function(lid, teacherId) {
 // Matches the official SuperKids India Preschool letterhead design.
 window._skLetterhead = function(meta, docTitle, refLine) {
   var css =
-    '*{margin:0;padding:0;box-sizing:border-box}'+
+    '*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
     'body{font-family:Arial,sans-serif;color:#333;font-size:13px;line-height:1.65}'+
+    '@page{size:A4;margin:15mm}'+
+    '.page-wrap{border:2px solid #141b4d;margin:8px;padding:0}'+
     '.sk-ref{font-size:11.5px;color:#666;padding:6px 40px 0;text-align:right}'+
     '.sk-body{padding:20px 40px 50px}'+
     'table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}'+
@@ -1113,8 +1115,8 @@ window.generateHRLetter = function(teacherId, letterType) {
     '<style>'+lh.css+
     'ul{margin:0 0 10px 20px;padding:0}li{margin-bottom:4px}p{margin:6px 0}'+
     '.ref-box{background:#f9f6f0;border-left:3px solid #D4A017;padding:10px 14px;border-radius:4px;margin-bottom:16px;font-size:12px}'+
-    '@page{size:A4;margin:12mm}'+
     '</style></head><body>'+
+    '<div class="page-wrap">'+
     lh.header+
     '<div class="sk-body">'+
       '<div class="ref-box">'+
@@ -1125,6 +1127,7 @@ window.generateHRLetter = function(teacherId, letterType) {
       bodyHTML+
       genericSigBlock+
       '<div class="footer-note" style="margin-top:24px">This is a computer-generated document issued by '+_escH(sName)+'. For queries contact '+_escH(meta.schoolEmail||'')+'</div>'+
+    '</div>'+
     '</div>'+
     '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script>'+
   '</body></html>');
@@ -1867,6 +1870,7 @@ window._printAttReport = function() {
     'h3.sk-sec{font-size:13px;color:#0F2050;margin:26px 0 10px;border-bottom:2px solid #e2e8f0;padding-bottom:6px}'+
     '@media print{.noprint{display:none}}'+
     '</style></head><body>'+
+    '<div class="page-wrap">'+
     lh.header+
     '<div class="sk-body">'+
     '<h3 class="sk-sec">Monthly Summary</h3>'+
@@ -1875,6 +1879,7 @@ window._printAttReport = function() {
     '<table><thead><tr><th>Date</th><th>Teacher</th><th>Status</th><th>Check In</th><th>Check Out</th><th>Late</th><th>Location (Lat, Lng)</th><th>Note</th></tr></thead><tbody>'+
     (detailRows || '<tr><td colspan="8" style="text-align:center;color:#999">No records for this month</td></tr>')+'</tbody></table>'+
     '<div class="footer-note">Computer-generated attendance report — '+(meta.schoolName||'SuperKids India Preschool')+'</div>'+
+    '</div>'+
     '</div>'+
     '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script>'+
     '</body></html>');
@@ -2122,6 +2127,7 @@ window.generateExitLetter = function(teacherId) {
     lh.css+
     'p{margin-bottom:14px}'+
     '</style></head><body>'+
+    '<div class="page-wrap">'+
     lh.header+
     '<div class="sk-body">'+
       '<div style="background:#f9f6f0;border-left:3px solid #D4A017;padding:10px 14px;border-radius:4px;margin-bottom:20px;font-size:12px">'+
@@ -2138,6 +2144,7 @@ window.generateExitLetter = function(teacherId) {
         '<p style="color:#666">'+_escH(schoolName)+'</p>'+
       '</div>'+
       '<div class="footer-note">This is a computer-generated document. For queries contact '+_escH(meta.schoolEmail||'')+'</div>'+
+    '</div>'+
     '</div>'+
     '<script>window.onload=function(){var p=function(){window.print()};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(p,250)})}else{setTimeout(p,400)}}<\/script>'+
     '</body></html>');

@@ -45,7 +45,7 @@ const SCHOOL_PRINT_HEADER_CSS = `
 .sph-titles{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
 .sph-name{font-family:'Bodoni Moda',serif;font-weight:700;letter-spacing:.5px;color:#fff;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .sph-sub{font-family:'Cinzel',serif;font-weight:600;font-size:15px;letter-spacing:3px;color:#d8a13e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.sph-motto-row{background:#141b4d;text-align:left;padding:2px 40px 18px}
+.sph-motto-row{background:#141b4d;text-align:right;padding:2px 40px 18px}
 .sph-sanskrit{font-family:'Cinzel',serif;font-weight:700;font-size:26px;color:#d8a13e}
 .sph-tagline{font-family:'Poppins','Segoe UI',Arial,sans-serif;font-size:14px;color:#c8ccdd;line-height:1.4;margin-top:4px}
 .sph-contact{display:flex;justify-content:space-between;align-items:flex-start;background:#dbaa8b;padding:12px 40px;gap:24px;flex-wrap:wrap}

@@ -987,32 +987,36 @@ window.printBlankAdmissionForm = function() {
     var _rA = meta.schoolAddress || ''; var schoolAddr = (_rA.indexOf('\n') !== -1) ? _rA : 'Matoshri Apartment, Plot Number 51,\nSector No 10, Bhosari Pradhikaran,\nPin:411026';
     var website = meta.schoolWebsite || 'https://superkidsindia.com';
     var principal = meta.principalName || 'Principal';
-    var kitItems = (_adm.feeConfig && (_adm.feeConfig.kitItems || []).length > 0) ? _adm.feeConfig.kitItems : DEFAULT_KIT;
     var currentYear = (_adm.academicConfig && _adm.academicConfig.currentYear) || getAcademicYear();
 
     var win = window.open('', '_blank', 'width=900,height=700');
     var fv = function(label) { return '<div><div class="fl">' + label + '</div><div class="fv">&nbsp;</div></div>'; };
-    var checklist = function(label, options) {
-      return '<div class="sec"><div class="sh">' + label + '</div><div class="sb" style="display:block">' +
-        '<div style="display:flex;flex-wrap:wrap;gap:16px">' +
-          options.map(function(o) { return '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#2A3B60"><span style="width:13px;height:13px;border:1.5px solid #141b4d;display:inline-block;border-radius:3px"></span>' + o + '</label>'; }).join('') +
-        '</div>' +
+    var checkRow = function(label, options) {
+      return '<div><div class="fl">' + label + '</div><div class="fv" style="display:flex;gap:12px;align-items:center">' +
+        options.map(function(o) { return '<label style="display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:#2A3B60"><span style="width:11px;height:11px;border:1.5px solid #141b4d;display:inline-block;border-radius:2px"></span>' + o + '</label>'; }).join('') +
+      '</div></div>';
+    };
+    var dobField = function() {
+      var box = '<span style="width:15px;height:18px;border:1.5px solid #141b4d;border-radius:2px;display:inline-block"></span>';
+      var group = function(n) { var s = ''; for (var i = 0; i < n; i++) s += box; return '<div style="display:flex;gap:2px">' + s + '</div>'; };
+      return '<div><div class="fl">Date of Birth (DD / MM / YYYY)</div><div class="fv" style="display:flex;align-items:center;gap:5px;border-bottom:none;padding:5px 0 0">' +
+        group(2) + '<span style="color:#141b4d;font-weight:700">/</span>' + group(2) + '<span style="color:#141b4d;font-weight:700">/</span>' + group(4) +
       '</div></div>';
     };
 
     var html = '<!DOCTYPE html><html><head><meta charset="UTF-8">' + SCHOOL_PRINT_FONTS_HTML + '<title>Admission Form — Blank</title><style>' +
-      '@page{size:A4;margin:15mm}' +
-      'body{font-family:Arial,sans-serif;font-size:12px;color:#0F1E3D;padding:0;max-width:800px;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact;color-adjust:exact}' +
-      '.page-wrap{border:2px solid #141b4d;margin:8px;padding:0;position:relative}' +
+      '@page{size:A4;margin:9mm}' +
+      'body{font-family:Arial,sans-serif;font-size:11.5px;color:#0F1E3D;padding:0;max-width:800px;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact;color-adjust:exact}' +
+      '.page-wrap{border:2px solid #141b4d;margin:3px;padding:0;position:relative}' +
       BLANK_FORM_WATERMARK_CSS +
-      '.ft{text-align:center;font-size:13px;font-weight:bold;border:2px solid #141b4d;padding:6px;margin:8px 14px;background-color:#E8EDF5}' +
-      '.sec{margin:0 14px 8px;border:1px solid #ddd;border-radius:4px}' +
-      '.sh{background-color:#141b4d;color:#fff;padding:5px 12px;font-weight:bold;font-size:12px}' +
-      '.sb{padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}' +
-      '.fl{font-size:9px;color:#666;text-transform:uppercase}' +
-      '.fv{font-weight:700;padding:11px 0 4px;border-bottom:1.5px solid #141b4d;min-height:10px}' +
-      '.sigs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:14px 14px 0}.sl{text-align:center;font-size:11px;font-weight:bold;color:#141b4d;height:56px;display:flex;align-items:flex-end;justify-content:center}.sl-name{border-top:2px solid #141b4d;padding-top:4px;width:100%;text-align:center}' +
-      '.footer{text-align:center;font-size:9px;color:#555;padding:4px 14px;margin-top:3px}' +
+      '.ft{text-align:center;font-size:11.5px;font-weight:bold;border:2px solid #141b4d;padding:2px;margin:4px 14px;background-color:#E8EDF5}' +
+      '.sec{margin:0 14px 3px;border:1px solid #ddd;border-radius:4px}' +
+      '.sh{background-color:#141b4d;color:#fff;padding:3px 10px;font-weight:bold;font-size:11px}' +
+      '.sb{padding:4px 12px;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}' +
+      '.fl{font-size:8px;color:#666;text-transform:uppercase}' +
+      '.fv{font-weight:700;padding:5px 0 2px;border-bottom:1.5px solid #141b4d;min-height:8px}' +
+      '.sigs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:3px 14px 0}.sl{text-align:center;font-size:11px;font-weight:bold;color:#141b4d;height:28px;display:flex;align-items:flex-end;justify-content:center}.sl-name{border-top:2px solid #141b4d;padding-top:2px;width:100%;text-align:center}' +
+      '.footer{text-align:center;font-size:9px;color:#555;padding:2px 14px;margin-top:1px}' +
       '@media print{body{padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact;color-adjust:exact}' +
       '.sh{background-color:#141b4d!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;color-adjust:exact!important}' +
       '.ft{background-color:#E8EDF5!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;color-adjust:exact!important}}' +
@@ -1022,38 +1026,34 @@ window.printBlankAdmissionForm = function() {
         schoolPrintHeaderHtml('Student Admission Form') +
         '<div class="ft">Academic Year ' + currentYear + '</div>' +
         '<div class="sec"><div class="sh">Student Information</div>' +
-          '<div style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px">' +
-            '<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px">' +
-              [fv('Student Full Name'), fv('Program / Class'), fv('Date of Birth'), fv('Gender'), fv('Blood Group'), fv('Student Aadhaar'), fv('Religion'), fv('Mother Tongue')].join('') +
+          '<div style="display:flex;align-items:flex-start;gap:10px;padding:5px 12px">' +
+            '<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:5px 10px">' +
+              [fv('Student Full Name'), fv('Program / Class'), dobField(), checkRow('Gender', ['Male', 'Female', 'Other']), fv('Blood Group'), fv('Student Aadhaar'), fv('Mother Tongue')].join('') +
             '</div>' +
-            '<div style="width:86px;flex-shrink:0;text-align:center">' +
-              '<div style="width:78px;height:78px;border-radius:50%;border:2px dashed #141b4d;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:8px;color:#888;text-align:center;line-height:1.3;padding:4px;box-sizing:border-box">AFFIX PHOTO HERE</div>' +
+            '<div style="width:72px;flex-shrink:0;text-align:center">' +
+              '<div style="width:64px;height:64px;border-radius:50%;border:2px dashed #141b4d;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:8px;color:#888;text-align:center;line-height:1.3;padding:4px;box-sizing:border-box">AFFIX PHOTO HERE</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="sec"><div class="sh">Father\'s Details</div><div class="sb">' +
-          [fv('Full Name'), fv('Mobile'), fv('Email'), fv('Profession'), fv('Qualification'), fv('Aadhaar')].join('') +
-        '</div></div>' +
-        '<div class="sec"><div class="sh">Mother\'s Details</div><div class="sb">' +
-          [fv('Full Name'), fv('Mobile'), fv('Email'), fv('Profession'), fv('Aadhaar')].join('') +
+        '<div class="sec"><div class="sh">Parents\' Details</div><div class="sb">' +
+          [fv("Father's Full Name"), fv("Mother's Full Name"), fv("Father's Mobile"), fv("Mother's Mobile"), fv("Father's Email"), fv("Mother's Email"), fv("Father's Profession"), fv("Mother's Profession"), fv("Father's Aadhaar"), fv("Mother's Aadhaar")].join('') +
         '</div></div>' +
         '<div class="sec"><div class="sh">Marriage Anniversary</div><div class="sb">' +
           [fv("Parents' Marriage Date"), fv('Anniversary Note (optional)')].join('') +
         '</div></div>' +
         '<div class="sec"><div class="sh">Residential Address</div><div class="sb" style="grid-template-columns:1fr">' +
-          '<div><div class="fl">Address (House/Flat, Building, Area, Landmark, City, PIN)</div><div class="fv" style="min-height:40px">&nbsp;</div></div>' +
+          '<div><div class="fl">Address (House/Flat, Building, Area, Landmark, City, PIN)</div><div class="fv" style="min-height:18px">&nbsp;</div></div>' +
         '</div></div>' +
         '<div class="sec"><div class="sh">Emergency Contact</div><div class="sb">' +
           [fv('Contact Person'), fv('Relationship'), fv('Mobile'), fv('Alternate Number')].join('') +
         '</div></div>' +
         '<div class="sec"><div class="sh">Medical Information</div><div class="sb">' +
           fv('Known Allergies') + fv('Family Doctor') +
-          '<div style="grid-column:1/-1"><div class="fl">Medical Conditions</div><div class="fv" style="min-height:30px">&nbsp;</div></div>' +
+          '<div style="grid-column:1/-1"><div class="fl">Medical Conditions</div><div class="fv" style="min-height:12px">&nbsp;</div></div>' +
         '</div></div>' +
-        checklist('Education Kit Selection', kitItems.map(function(k) { return k.name + ' (₹' + Number(k.price || 0).toLocaleString('en-IN') + ')'; })) +
-        '<div style="background:#f9f9f9;border:1px solid #ddd;padding:7px 14px;border-radius:4px;font-size:11px;margin:0 14px 8px"><strong>Declaration:</strong> I/We declare that all information furnished is true and correct. I/We agree to abide by the rules and regulations of ' + schoolName + ' and give permission for school-use photos/videos of my child.</div>' +
+        '<div style="background:#f9f9f9;border:1px solid #ddd;padding:4px 14px;border-radius:4px;font-size:9.5px;margin:0 14px 4px"><strong>Declaration:</strong> I/We declare that all information furnished is true and correct. I/We agree to abide by the rules and regulations of ' + schoolName + ' and give permission for school-use photos/videos of my child.</div>' +
         '<div class="sigs"><div class="sl"><div class="sl-name">Parent / Guardian Signature</div></div><div class="sl"><div class="sl-name">Admission Admin</div></div><div class="sl"><div class="sl-name">' + principal + '</div></div></div>' +
-        '<div style="text-align:right;font-size:9px;color:#aaa;padding:4px 14px">Date: ______________</div>' +
+        '<div style="text-align:right;font-size:9px;color:#aaa;padding:2px 14px">Date: ______________</div>' +
         '<div class="footer">' + schoolName + ' | ' + schoolAddr.replace(/\n/g, ', ') + (website ? ' | ' + website : '') + '</div>' +
       '</div>' +
       blankFormPrintScript() +

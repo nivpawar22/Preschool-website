@@ -963,6 +963,7 @@ window.printBlankInquiryForm = function() {
         '<div class="row">' + fv('Mobile Number') + fv('Alternate Number') + fv('Email') + '</div>' +
         '<div class="row">' + fv('Interested Class / Program', 2) + fv('City') + '</div>' +
         checkRow('How did you hear about us?', ['Walk-in', 'Phone', 'Website', 'Social Media', 'Referral', 'Other']) +
+        '<div class="row">' + fv('Referred By (Name)') + fv('Referred By (Contact Number)') + '</div>' +
       '</div></div>' +
       '<div class="sec"><div class="sh">Notes / Remarks</div><div class="sb">' +
         '<div class="fv" style="min-height:70px"></div>' +
@@ -1073,16 +1074,9 @@ window.printBlankAdmissionForm = function() {
         blankFormWatermarkHtml(logoUrl) +
         schoolPrintHeaderHtml('Student Admission Form') +
         '<div class="ft">Academic Year ' + currentYear + '</div>' +
-        '<div class="sec"><div class="sh">Student Information</div>' +
-          '<div style="display:flex;align-items:flex-start;gap:10px;padding:5px 12px">' +
-            '<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:5px 10px">' +
-              [fv('Student Full Name'), fv('Program / Class'), dobField(), checkRow('Gender', ['Male', 'Female', 'Other']), fv('Blood Group'), fv('Student Aadhaar'), fv('Mother Tongue')].join('') +
-            '</div>' +
-            '<div style="width:72px;flex-shrink:0;text-align:center">' +
-              '<div style="width:64px;height:64px;border-radius:50%;border:2px dashed #141b4d;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:8px;color:#888;text-align:center;line-height:1.3;padding:4px;box-sizing:border-box">AFFIX PHOTO HERE</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
+        '<div class="sec"><div class="sh">Student Information</div><div class="sb">' +
+          [fv('Student Full Name'), fv('Program / Class'), dobField(), checkRow('Gender', ['Male', 'Female', 'Other']), fv('Blood Group'), fv('Student Aadhaar'), fv('Mother Tongue')].join('') +
+        '</div></div>' +
         '<div class="sec"><div class="sh">Parents\' Details</div><div class="sb">' +
           [fv("Father's Full Name"), fv("Mother's Full Name"), fv("Father's Mobile"), fv("Mother's Mobile"), fv("Father's Email"), fv("Mother's Email"), fv("Father's Profession"), fv("Mother's Profession"), fv("Father's Aadhaar"), fv("Mother's Aadhaar")].join('') +
         '</div></div>' +

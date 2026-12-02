@@ -3981,11 +3981,11 @@ app.get('/parent-portal', (c) => {
   </div>
 
   <script src="/static/data.js?v=43"></script>
-  <script src="/static/app.js?v=54"></script>
+  <script src="/static/app.js?v=55"></script>
   <script src="/static/admin.js?v=44"></script>
   <script src="/static/management.js?v=48"></script>
   <script src="/static/parent.js?v=46"></script>
-  <script src="/static/admissions.js?v=48"></script>
+  <script src="/static/admissions.js?v=49"></script>
   <script src="/static/accounting.js?v=43"></script>
   <script src="/static/teacher.js?v=46"></script>
   <script src="/static/teachers.js?v=46"></script>
@@ -4709,7 +4709,7 @@ const SCHOOL_PRINT_HEADER_CSS = `
 .sph,.sph-top,.sph-contact,.sph-address{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sph{width:100%;font-family:'Inter','Segoe UI',Arial,sans-serif;background:#FBF8F1;container-type:inline-size}
 .sph-top{display:flex;align-items:center;gap:16px;padding:12px 40px 8px;flex-wrap:wrap}
-.sph-logo{width:70px;height:74px;flex-shrink:0}
+.sph-logo{width:84px;height:89px;flex-shrink:0}
 .sph-logo img{width:100%;height:100%;object-fit:contain}
 .sph-titles{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
 .sph-name{font-family:'Cinzel',serif;font-weight:700;letter-spacing:1px;color:#14204E;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -4725,7 +4725,7 @@ const SCHOOL_PRINT_HEADER_CSS = `
 .sph-address{background:#14204E;color:#E6E9F5;text-align:center;font-size:11.5px;padding:7px 40px;letter-spacing:.3px}
 @container (max-width: 700px){
   .sph-top{padding:8px 18px 5px;gap:12px}
-  .sph-logo{width:50px;height:53px}
+  .sph-logo{width:58px;height:61px}
   .sph-sub{font-size:9.5px;letter-spacing:1.8px}
   .sph-sanskrit{font-size:12px}
   .sph-tagline{font-size:9px}

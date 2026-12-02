@@ -1003,6 +1003,51 @@ window.printBlankAdmissionForm = function() {
         group(2) + '<span style="color:#141b4d;font-weight:700">/</span>' + group(2) + '<span style="color:#141b4d;font-weight:700">/</span>' + group(4) +
       '</div></div>';
     };
+    var ruleSec = function(title, items) {
+      return '<div class="sec"><div class="sh">' + title + '</div>' +
+        '<ul class="rules-list">' + items.map(function(i) { return '<li>' + i + '</li>'; }).join('') + '</ul>' +
+      '</div>';
+    };
+    var RULES_SECTIONS = [
+      ['Documents Required at Admission', [
+        "Child's birth certificate (original for verification + 1 photocopy)",
+        'Aadhaar card copies of child and both parents',
+        'Residential address proof',
+        'Passport-size photographs — 4 of the child, 2 each of both parents',
+        "Transfer certificate from previous school (if applicable)",
+        "Child's immunization / vaccination record"
+      ]],
+      ['Admission Guidelines', [
+        'This form must be filled completely in BLOCK LETTERS, without overwriting or corrections',
+        'Incomplete or unsigned forms will not be accepted',
+        'Admission is subject to seat availability and management discretion',
+        'Submitting this form does not by itself guarantee admission'
+      ]],
+      ['Fee Policy', [
+        'Fees once paid are non-refundable and non-transferable, except as per the Withdrawal &amp; Refund Policy below',
+        'Fees must be paid in full by the due date; late payments may attract a late fee',
+        "Admission is confirmed only after the admission fee is paid in full"
+      ]],
+      ['Attendance &amp; Punctuality', [
+        "Regular attendance is important for the child's development and is encouraged",
+        'Parents must inform the school in advance for any planned absence',
+        'Children must be dropped off and picked up strictly within school timings'
+      ]],
+      ['Health &amp; Safety', [
+        'Child must be in good health while attending school',
+        'Parents must inform the school of any allergies, medical conditions, or special needs',
+        'In case of a contagious illness, parents are requested to keep the child at home until fully recovered'
+      ]],
+      ['Code of Conduct', [
+        'Parents are requested to maintain decorum within the school premises',
+        'Any grievances should be addressed to the school office or the Principal',
+        'Photography or videography of children other than one\'s own is not permitted without consent'
+      ]],
+      ['Withdrawal &amp; Refund Policy', [
+        'A written notice is required in advance for withdrawal of the child',
+        'Any applicable refund will be processed as per school policy within the stipulated time'
+      ]]
+    ];
 
     var html = '<!DOCTYPE html><html><head><meta charset="UTF-8">' + SCHOOL_PRINT_FONTS_HTML + '<title>Admission Form — Blank</title><style>' +
       '@page{size:A4;margin:9mm}' +
@@ -1017,6 +1062,9 @@ window.printBlankAdmissionForm = function() {
       '.fv{font-weight:700;padding:5px 0 2px;border-bottom:1.5px solid #141b4d;min-height:8px}' +
       '.sigs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:3px 14px 0}.sl{text-align:center;font-size:11px;font-weight:bold;color:#141b4d;height:28px;display:flex;align-items:flex-end;justify-content:center}.sl-name{border-top:2px solid #141b4d;padding-top:2px;width:100%;text-align:center}' +
       '.footer{text-align:center;font-size:9px;color:#555;padding:2px 14px;margin-top:1px}' +
+      '.rules-list{margin:0;padding:6px 14px 6px 28px}' +
+      '.rules-list li{margin-bottom:3px;font-size:10.5px;line-height:1.45}' +
+      '.page-break{page-break-before:always;break-before:page}' +
       '@media print{body{padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact;color-adjust:exact}' +
       '.sh{background-color:#141b4d!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;color-adjust:exact!important}' +
       '.ft{background-color:#E8EDF5!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;color-adjust:exact!important}}' +
@@ -1053,6 +1101,16 @@ window.printBlankAdmissionForm = function() {
         '</div></div>' +
         '<div style="background:#f9f9f9;border:1px solid #ddd;padding:4px 14px;border-radius:4px;font-size:9.5px;margin:0 14px 4px"><strong>Declaration:</strong> I/We declare that all information furnished is true and correct. I/We agree to abide by the rules and regulations of ' + schoolName + ' and give permission for school-use photos/videos of my child.</div>' +
         '<div class="sigs"><div class="sl"><div class="sl-name">Parent / Guardian Signature</div></div><div class="sl"><div class="sl-name">Admission Admin</div></div><div class="sl"><div class="sl-name">' + principal + '</div></div></div>' +
+        '<div style="text-align:right;font-size:9px;color:#aaa;padding:2px 14px">Date: ______________</div>' +
+        '<div class="footer">' + schoolName + ' | ' + schoolAddr.replace(/\n/g, ', ') + (website ? ' | ' + website : '') + '</div>' +
+      '</div>' +
+      '<div class="page-wrap page-break">' +
+        blankFormWatermarkHtml(logoUrl) +
+        schoolPrintHeaderHtml('Admission Rules &amp; Instructions') +
+        '<div class="ft">Please Read Carefully Before Submission</div>' +
+        RULES_SECTIONS.map(function(s) { return ruleSec(s[0], s[1]); }).join('') +
+        '<div style="background:#f9f9f9;border:1px solid #ddd;padding:4px 14px;border-radius:4px;font-size:9.5px;margin:0 14px 4px"><strong>Acknowledgement:</strong> I/We have read and understood the above rules and instructions and agree to abide by them.</div>' +
+        '<div class="sigs" style="grid-template-columns:1fr 1fr"><div class="sl"><div class="sl-name">Parent / Guardian Signature</div></div><div class="sl"><div class="sl-name">' + principal + '</div></div></div>' +
         '<div style="text-align:right;font-size:9px;color:#aaa;padding:2px 14px">Date: ______________</div>' +
         '<div class="footer">' + schoolName + ' | ' + schoolAddr.replace(/\n/g, ', ') + (website ? ' | ' + website : '') + '</div>' +
       '</div>' +

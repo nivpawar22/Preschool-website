@@ -3981,7 +3981,7 @@ app.get('/parent-portal', (c) => {
   </div>
 
   <script src="/static/data.js?v=43"></script>
-  <script src="/static/app.js?v=52"></script>
+  <script src="/static/app.js?v=53"></script>
   <script src="/static/admin.js?v=44"></script>
   <script src="/static/management.js?v=48"></script>
   <script src="/static/parent.js?v=46"></script>
@@ -4703,45 +4703,42 @@ app.post('/api/expenses/sync-sheet', async (c) => {
 // renders with the same design and fonts.
 const SCHOOL_PRINT_FONTS_HTML =
   '<link rel="preconnect" href="https://fonts.googleapis.com">' +
-  '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Bodoni+Moda:wght@700;900&display=swap" rel="stylesheet">'
+  '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Tiro+Devanagari+Sanskrit&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
 
 const SCHOOL_PRINT_HEADER_CSS = `
-.sph,.sph-gold-bar,.sph-top,.sph-contact{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sph{width:100%;font-family:'Poppins','Segoe UI',Arial,sans-serif;background:#fff;container-type:inline-size}
-.sph-gold-bar{height:6px;background:#c99b3a}
-.sph-top{display:flex;align-items:center;gap:24px;background:#141b4d;padding:22px 40px;flex-wrap:wrap}
-.sph-logo{width:88px;height:88px;flex-shrink:0;border-radius:50%;overflow:hidden;border:3px solid #c99b3a;background:#141b4d}
+.sph,.sph-top,.sph-contact,.sph-address{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sph{width:100%;font-family:'Inter','Segoe UI',Arial,sans-serif;background:#FBF8F1;container-type:inline-size}
+.sph-top{display:flex;align-items:center;gap:20px;padding:22px 40px 14px;flex-wrap:wrap}
+.sph-logo{width:94px;height:100px;flex-shrink:0}
 .sph-logo img{width:100%;height:100%;object-fit:contain}
-.sph-titles{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
-.sph-name{font-family:'Bodoni Moda',serif;font-weight:700;letter-spacing:.5px;color:#fff;line-height:1.1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.sph-sub{font-family:'Cinzel',serif;font-weight:600;font-size:15px;letter-spacing:3px;color:#d8a13e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.sph-motto{margin-left:auto;max-width:260px;text-align:right;flex-shrink:0}
-.sph-sanskrit{font-family:'Cinzel',serif;font-weight:700;font-size:18px;color:#d8a13e;white-space:nowrap}
-.sph-tagline{font-family:'Poppins','Segoe UI',Arial,sans-serif;font-size:11px;color:#c8ccdd;line-height:1.35;margin-top:4px}
-.sph-contact{display:flex;justify-content:space-between;align-items:flex-start;background:#dbaa8b;padding:12px 40px;gap:24px;flex-wrap:wrap}
-.sph-cleft{display:flex;flex-direction:column;gap:2px;min-width:0}
-.sph-crow,.sph-crow-r{display:flex;align-items:center;gap:7px;font-weight:700;color:#141b4d;font-size:12px;font-family:'Times New Roman';line-height:1.5}
-.sph-crow a,.sph-cright a{color:#141b4d;text-decoration:none}
-.sph-ico{width:17px;height:17px;border-radius:50%;background:#141b4d;color:#dbaa8b;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.sph-ico svg{width:9px;height:9px}
-.sph-cright{text-align:right;color:#141b4d;font-weight:700;font-size:12px;line-height:1.5;font-family:'Times New Roman';min-width:0}
-.sph-cright>div{line-height:1.5}
-.sph-crow-r{justify-content:flex-end}
+.sph-titles{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.sph-name{font-family:'Cinzel',serif;font-weight:700;letter-spacing:1px;color:#14204E;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sph-sub{font-family:'Cinzel',serif;font-weight:600;font-size:12px;letter-spacing:2.5px;color:#9A6A1C;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sph-divider{height:1px;width:100%;background:#C9963A;margin:3px 0}
+.sph-sanskrit{font-family:'Tiro Devanagari Sanskrit',serif;font-size:17px;color:#9A6A1C;text-align:center}
+.sph-tagline{font-size:11.5px;color:#4A4F66;line-height:1.4;text-align:center;margin-top:2px}
+.sph-contact{background:#E3B394;color:#14204E;padding:9px 40px;display:flex;justify-content:center;align-items:center;font-size:12.5px;font-weight:600;gap:28px;flex-wrap:wrap;row-gap:4px}
+.sph-crow{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sph-crow a{color:#14204E;text-decoration:none}
+.sph-ico{width:14px;height:14px;flex-shrink:0;display:flex}
+.sph-ico svg{width:14px;height:14px}
+.sph-address{background:#14204E;color:#E6E9F5;text-align:center;font-size:11.5px;padding:7px 40px;letter-spacing:.3px}
 @container (max-width: 700px){
-  .sph-top{padding:14px 18px;gap:14px}
-  .sph-logo{width:56px;height:56px}
-  .sph-motto{max-width:170px}
-  .sph-sanskrit{font-size:14px;white-space:normal}
+  .sph-top{padding:14px 18px 8px;gap:14px}
+  .sph-logo{width:62px;height:66px}
+  .sph-sub{font-size:10px;letter-spacing:1.8px}
+  .sph-sanskrit{font-size:13px}
   .sph-tagline{font-size:9.5px}
-  .sph-sub{font-size:11px;letter-spacing:2px}
-  .sph-contact{padding:10px 18px;gap:12px}
-  .sph-crow,.sph-crow-r{font-size:11px}
+  .sph-contact{padding:8px 18px;gap:14px;font-size:11px}
+  .sph-address{padding:6px 18px;font-size:10px}
 }
 @container (max-width: 420px){
   .sph-name{font-size:16px !important}
-  .sph-motto{max-width:120px}
+  .sph-sub{font-size:9px;letter-spacing:1.2px}
   .sph-sanskrit{font-size:11px}
-  .sph-tagline{font-size:8px}
+  .sph-tagline{font-size:8.5px}
+  .sph-contact{gap:8px;font-size:9.5px}
+  .sph-address{font-size:9px}
 }
 `
 
@@ -4770,32 +4767,27 @@ function schoolPrintHeaderHtml(meta: any, subtitle: string): string {
   const address = rawAddr.indexOf('\n') !== -1 ? rawAddr : 'Matoshri Apartment, Plot Number 51,\nSector No 10, Bhosari Pradhikaran,\nPin:411026'
   const addrLines = address.split('\n')
   const nameFontSize = schoolNameFontSizePx(schoolName)
+  const websiteDisplay = website.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  const phoneDisplay = phone2 ? `${phone1} · ${phone2}` : phone1
+  const addressLine = addrLines.join(' ')
   return `
 <div class="sph">
-  <div class="sph-gold-bar"></div>
   <div class="sph-top">
     <div class="sph-logo"><img src="${logoUrl}" alt="Logo"/></div>
     <div class="sph-titles">
       <div class="sph-name" style="font-size:${nameFontSize}px">${schoolName}</div>
-      <div class="sph-sub">${subtitle.toUpperCase()}</div>
-    </div>
-    <div class="sph-motto">
-      <div class="sph-sanskrit">।सा विद्या या विमुक्तये।</div>
+      ${subtitle ? `<div class="sph-sub">${subtitle.toUpperCase()}</div>` : ''}
+      <div class="sph-divider"></div>
+      <div class="sph-sanskrit">॥ सा विद्या या विमुक्तये ॥</div>
       <div class="sph-tagline">True education is that which liberates the mind, develops character, and inspires wisdom</div>
     </div>
   </div>
   <div class="sph-contact">
-    <div class="sph-cleft">
-      <div class="sph-crow"><span class="sph-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.3 11.3 0 003.55.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.3 11.3 0 00.57 3.55 1 1 0 01-.25 1.02l-2.2 2.22z"></path></svg></span>${phone1}</div>
-      ${phone2 ? `<div class="sph-crow"><span class="sph-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V4a2 2 0 00-2-2H7zm0 3h10v13H7V5zm5 14.5a1 1 0 110 2 1 1 0 010-2z"></path></svg></span>${phone2}</div>` : ''}
-      ${email ? `<div class="sph-crow"><span class="sph-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.01L12 12l8-5.99V6H4zm16 2.24l-7.4 5.55a1 1 0 01-1.2 0L4 8.24V18h16V8.24z"></path></svg></span><a href="mailto:${email}">${email}</a></div>` : ''}
-      ${website ? `<div class="sph-crow"><span class="sph-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"></path></svg></span><a href="${website}" target="_blank" rel="noopener">${website}</a></div>` : ''}
-    </div>
-    <div class="sph-cright">
-      <div class="sph-crow-r"><span class="sph-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2.5v9H15v-6H9v6H5.5v-9H3l9-8z"></path></svg></span>${schoolName}</div>
-      ${addrLines.map(l => `<div>${l}</div>`).join('')}
-    </div>
+    <span class="sph-crow"><span class="sph-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></span>${phoneDisplay}</span>
+    ${email ? `<span class="sph-crow"><span class="sph-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg></span><a href="mailto:${email}">${email}</a></span>` : ''}
+    ${website ? `<span class="sph-crow"><span class="sph-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg></span><a href="${website}" target="_blank" rel="noopener">${websiteDisplay}</a></span>` : ''}
   </div>
+  <div class="sph-address">${addressLine}</div>
 </div>`
 }
 

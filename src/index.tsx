@@ -3981,7 +3981,7 @@ app.get('/parent-portal', (c) => {
   </div>
 
   <script src="/static/data.js?v=43"></script>
-  <script src="/static/app.js?v=53"></script>
+  <script src="/static/app.js?v=54"></script>
   <script src="/static/admin.js?v=44"></script>
   <script src="/static/management.js?v=48"></script>
   <script src="/static/parent.js?v=46"></script>
@@ -4708,15 +4708,15 @@ const SCHOOL_PRINT_FONTS_HTML =
 const SCHOOL_PRINT_HEADER_CSS = `
 .sph,.sph-top,.sph-contact,.sph-address{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sph{width:100%;font-family:'Inter','Segoe UI',Arial,sans-serif;background:#FBF8F1;container-type:inline-size}
-.sph-top{display:flex;align-items:center;gap:20px;padding:22px 40px 14px;flex-wrap:wrap}
-.sph-logo{width:94px;height:100px;flex-shrink:0}
+.sph-top{display:flex;align-items:center;gap:16px;padding:12px 40px 8px;flex-wrap:wrap}
+.sph-logo{width:70px;height:74px;flex-shrink:0}
 .sph-logo img{width:100%;height:100%;object-fit:contain}
-.sph-titles{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.sph-titles{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
 .sph-name{font-family:'Cinzel',serif;font-weight:700;letter-spacing:1px;color:#14204E;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.sph-sub{font-family:'Cinzel',serif;font-weight:600;font-size:12px;letter-spacing:2.5px;color:#9A6A1C;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.sph-divider{height:1px;width:100%;background:#C9963A;margin:3px 0}
-.sph-sanskrit{font-family:'Tiro Devanagari Sanskrit',serif;font-size:17px;color:#9A6A1C;text-align:center}
-.sph-tagline{font-size:11.5px;color:#4A4F66;line-height:1.4;text-align:center;margin-top:2px}
+.sph-sub{font-family:'Cinzel',serif;font-weight:600;font-size:11px;letter-spacing:2.5px;color:#9A6A1C;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sph-divider{height:1px;width:100%;background:#C9963A;margin:2px 0}
+.sph-sanskrit{font-family:'Tiro Devanagari Sanskrit',serif;font-size:15px;color:#9A6A1C;text-align:center}
+.sph-tagline{font-size:10.5px;color:#4A4F66;line-height:1.3;text-align:center;margin-top:1px}
 .sph-contact{background:#E3B394;color:#14204E;padding:9px 40px;display:flex;justify-content:center;align-items:center;font-size:12.5px;font-weight:600;gap:28px;flex-wrap:wrap;row-gap:4px}
 .sph-crow{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .sph-crow a{color:#14204E;text-decoration:none}
@@ -4724,19 +4724,19 @@ const SCHOOL_PRINT_HEADER_CSS = `
 .sph-ico svg{width:14px;height:14px}
 .sph-address{background:#14204E;color:#E6E9F5;text-align:center;font-size:11.5px;padding:7px 40px;letter-spacing:.3px}
 @container (max-width: 700px){
-  .sph-top{padding:14px 18px 8px;gap:14px}
-  .sph-logo{width:62px;height:66px}
-  .sph-sub{font-size:10px;letter-spacing:1.8px}
-  .sph-sanskrit{font-size:13px}
-  .sph-tagline{font-size:9.5px}
+  .sph-top{padding:8px 18px 5px;gap:12px}
+  .sph-logo{width:50px;height:53px}
+  .sph-sub{font-size:9.5px;letter-spacing:1.8px}
+  .sph-sanskrit{font-size:12px}
+  .sph-tagline{font-size:9px}
   .sph-contact{padding:8px 18px;gap:14px;font-size:11px}
   .sph-address{padding:6px 18px;font-size:10px}
 }
 @container (max-width: 420px){
   .sph-name{font-size:16px !important}
-  .sph-sub{font-size:9px;letter-spacing:1.2px}
-  .sph-sanskrit{font-size:11px}
-  .sph-tagline{font-size:8.5px}
+  .sph-sub{font-size:8.5px;letter-spacing:1.2px}
+  .sph-sanskrit{font-size:10px}
+  .sph-tagline{font-size:8px}
   .sph-contact{gap:8px;font-size:9.5px}
   .sph-address{font-size:9px}
 }

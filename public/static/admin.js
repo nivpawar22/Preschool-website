@@ -555,7 +555,7 @@ function renderClasses() {
         <div class="card-title"><i class="fas fa-school" style="color:#10b981"></i> Classes (${classes.length})</div>
         ${!isSubAdmin ? `<button class="btn btn-primary" onclick="openAddClassModal()"><i class="fas fa-plus"></i> Add Class</button>` : ''}
       </div>
-      <div class="grid-3">
+      <div class="grid-3" style="padding-left:10px">
         ${classes.map(cls => {
           const teacher = DB.getUser(cls.teacherId);
           const students = DB.getStudents(cls.id);

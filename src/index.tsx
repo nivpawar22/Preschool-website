@@ -3982,7 +3982,7 @@ app.get('/parent-portal', (c) => {
 
   <script src="/static/data.js?v=43"></script>
   <script src="/static/app.js?v=55"></script>
-  <script src="/static/admin.js?v=44"></script>
+  <script src="/static/admin.js?v=45"></script>
   <script src="/static/management.js?v=48"></script>
   <script src="/static/parent.js?v=46"></script>
   <script src="/static/admissions.js?v=49"></script>

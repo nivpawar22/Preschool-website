@@ -560,7 +560,7 @@ function renderClasses() {
           const teacher = DB.getUser(cls.teacherId);
           const students = DB.getStudents(cls.id);
           return `
-          <div class="card" style="cursor:pointer;border:2px solid #DCE1EF;padding:20px" onclick="">
+          <div class="card" style="cursor:pointer;border:2px solid #DCE1EF;padding:20px;display:flex;flex-direction:column" onclick="">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
               <div class="stat-icon" style="background:#d1fae5;margin-bottom:0"><i class="fas fa-school" style="color:#10b981"></i></div>
               <div>
@@ -582,6 +582,7 @@ function renderClasses() {
               ${cls.subjects.map(sub => `<span class="badge badge-blue" style="font-size:11px">${sub}</span>`).join('')}
             </div>
             ${!isSubAdmin ? `
+            <div style="flex:1 0 auto"></div>
             <div style="display:flex;gap:8px;margin-top:16px">
               <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation();openEditClassModal('${cls.id}')"><i class="fas fa-edit"></i> Edit</button>
               ${Session.canDelete() ? `<button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteClass('${cls.id}')"><i class="fas fa-trash"></i></button>` : ''}

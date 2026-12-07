@@ -560,7 +560,7 @@ function renderClasses() {
           const teacher = DB.getUser(cls.teacherId);
           const students = DB.getStudents(cls.id);
           return `
-          <div class="card" style="cursor:pointer;border:2px solid #DCE1EF;padding:20px;display:flex;flex-direction:column" onclick="">
+          <div class="card" style="cursor:pointer;border:2px solid #DCE1EF;padding:16px;display:flex;flex-direction:column" onclick="">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
               <div class="stat-icon" style="background:#d1fae5;margin-bottom:0"><i class="fas fa-school" style="color:#10b981"></i></div>
               <div>
